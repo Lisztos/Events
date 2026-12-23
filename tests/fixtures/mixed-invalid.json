@@ -1,0 +1,7 @@
+{
+  "concerts": [
+    { "date": "2026-11-20", "time": "19:00", "title": "Valid concert that must not be written", "url": "https://example.org/ok" },
+    { "date": "2026-11-31", "time": "25:00", "title": "Invalid concert", "url": "javascript:alert(1)", "tone": "z", "tags": "piano", "colour": "red" }
+  ],
+  "sweep": { "source": "test:invalid" }
+}

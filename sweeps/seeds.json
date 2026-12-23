@@ -1,0 +1,931 @@
+{
+ "concerts": [
+  {
+   "date": "2026-08-24",
+   "title": "XI Concurso Angélica Morales — segunda eliminatoria",
+   "url": "https://inba.gob.mx/multimedia/convocatorias/2026/CNMO/AngelicaMorales2026.pdf",
+   "venue": "Conservatorio Nacional de Música, Polanco",
+   "city": "CDMX",
+   "label": "Piano solo",
+   "tone": "a",
+   "tags": [
+    "piano"
+   ],
+   "free": true,
+   "program": "Running right now. Each competitor plays a complete Mozart sonata or classical variations, a Romantic work, something from the last hundred years, and a Rolón étude. Sixty minutes each, back to back, for four days.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "other",
+   "end_date": "2026-08-27",
+   "time_note": "en curso"
+  },
+  {
+   "date": "2026-08-27",
+   "title": "Dúo Tlakuikatl — los sonidos de Latinoamérica",
+   "url": "https://musica.unam.mx/calendario/evento/62334/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Clarinet and piano: Guastavino, the Piazzolla circle, Mexican regional traditions. VIII FILUNI.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "unam",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-08-28",
+   "title": "Bárbara Cerón, arpa triple — “Suona l'arpa”",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/819/Barbara_Ceron__arpa_triple",
+   "venue": "Palacio de Bellas Artes",
+   "city": "CDMX",
+   "label": "Recital",
+   "tone": "b",
+   "tags": [
+    "recital"
+   ],
+   "free": false,
+   "program": "Triple harp, Música INBAL series.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "palacio",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-08-28",
+   "title": "Sinfónica de Minería — Beethoven, *Missa solemnis*",
+   "url": "https://mineria.org.mx/temporada-de-verano-2026-de-la-sinfonica-de-mineria-48-anos-de-excelencia-musical/",
+   "venue": "Sala Silvestre Revueltas, Ollin Yoliztli",
+   "city": "CDMX",
+   "label": "Sinfónico-coral",
+   "tone": "a",
+   "tags": [
+    "choral",
+    "orchestral"
+   ],
+   "free": false,
+   "program": "Gala de clausura. Rowley, Paz, Lopreore, Wilson and the Coro Sinfónico de Minería. Conductor unannounced.",
+   "price": null,
+   "also": "+ Sáb 29 · Dom 30",
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "other",
+   "time": "20:00",
+   "featured_rank": 5,
+   "featured_label": "Sinfónico-coral",
+   "featured_title": "Sinfónica de Minería — Beethoven, *Missa solemnis*",
+   "featured_blurb": "Season-closing gala with Jennifer Rowley, Guadalupe Paz, Kameron Lopreore and Harold Wilson, plus the Coro Sinfónico de Minería.",
+   "featured_why": "**Why it matters:** the *Missa solemnis* comes around maybe once every few years here and it needs a chorus that can survive the *Gloria*. Three performances, so the Sunday matinée is the soft option. Minería still has not named the conductor, which is odd this close in.",
+   "ticket_url": "https://www.ticketmaster.com.mx/sinfonica-de-mineria-gala-de-clausura-mexico-28-08-2026/event/3D0064ACC327B275",
+   "ticket_vendor": "Boletos"
+  },
+  {
+   "date": "2026-08-29",
+   "title": "Ensambles de cámara de la OJUEM — Programa 4",
+   "url": "https://musica.unam.mx/calendario/evento/62885/",
+   "venue": "Auditorio del MUAC, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Cuarteto de percusiones Temazcal: Reich, Cage, contemporary Mexican writing.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "12:00"
+  },
+  {
+   "date": "2026-08-29",
+   "title": "Alejandro Ruiz Vela, piano",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/820/Alejandro_Ruiz_Vela__piano",
+   "venue": "Sala Manuel M. Ponce, Bellas Artes",
+   "city": "CDMX",
+   "label": "Piano solo",
+   "tone": "a",
+   "tags": [
+    "piano"
+   ],
+   "free": false,
+   "program": "Liszt, *Années de pèlerinage* and *Après une lecture du Dante*; Gershwin, *Rhapsody in Blue*; Earl Wild; Askenazi; Márquez, *Danzón No. 2*.",
+   "price": "$75",
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "time": "18:00",
+   "featured_rank": 2,
+   "featured_label": "Piano solo · this Saturday",
+   "featured_title": "Alejandro Ruiz Vela — Liszt, Gershwin, Márquez",
+   "featured_blurb": "Sposalizio and the Petrarch sonnets from the *Années de pèlerinage*, then *Après une lecture du Dante*; after the interval, *Rhapsody in Blue*, Earl Wild's Gershwin transcription of *Embraceable You*, Askenazi's Beer Sheva Concerto and the Márquez *Danzón No. 2*.",
+   "featured_why": "**Why it leads:** seventy-five pesos for the Dante Sonata in the Ponce. The Liszt half alone is a real recital, and the second half is the kind of programming that usually gets buried in a gala. Four days' notice, so decide now.",
+   "ticket_url": "https://www.ticketmaster.com.mx/alejandro-ruiz-vela-musica-inbal-mexico-29-08-2026/event/3D0064FB8B9410EA",
+   "ticket_vendor": "Boletos"
+  },
+  {
+   "date": "2026-08-29",
+   "title": "Pablo García-Berlanga — la música de Berlanga",
+   "url": "https://musica.unam.mx/calendario/evento/62897/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Piano solo",
+   "tone": "a",
+   "tags": [
+    "piano"
+   ],
+   "free": false,
+   "program": "Film scores from Luis García Berlanga's cinema: Piazzolla, Jarre, García Leoz. The lighter of the two piano recitals clashing at six o'clock.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-08-30",
+   "title": "Ensambles de cámara de la OJUEM — Programa 5",
+   "url": "https://musica.unam.mx/calendario/evento/62891/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Cuarteto Garden and Cuarteto Flores: a Dvořák arrangement, a Beethoven quartet, Latin American dances.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-08-30",
+   "title": "Black Noise Ensamble",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/821/Black_Noise_Ensamble",
+   "venue": "Palacio de Bellas Artes",
+   "city": "CDMX",
+   "label": "Contemporánea",
+   "tone": "c",
+   "tags": [
+    "contemporary"
+   ],
+   "free": false,
+   "program": "Música INBAL.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "palacio",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "AMA — Tesoros del barroco español",
+   "url": "https://musica.unam.mx/calendario/evento/63261/",
+   "venue": "Auditorio Divino Narciso, UNAM",
+   "city": "CDMX",
+   "label": "Antigua",
+   "tone": "c",
+   "tags": [
+    "early"
+   ],
+   "free": true,
+   "program": "Pradas Gallén, Fuentes, Nebra, Castel. Repeats [Vie 4 · 19:00](https://musica.unam.mx/calendario/evento/63272/) and [Sáb 5 · 12:00](https://musica.unam.mx/calendario/evento/63281/).",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "Juan Pablo Horcasitas — *Preludio: una exploración*",
+   "url": "https://musica.unam.mx/calendario/evento/63477/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Piano solo",
+   "tone": "a",
+   "tags": [
+    "piano"
+   ],
+   "free": false,
+   "program": "Bach, Chopin, Rachmaninoff, Chávez, Danielpour, Coral, Ellington, Kapustin. Sixty minutes.",
+   "price": "$100",
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "unam",
+   "time": "20:00",
+   "featured_rank": 3,
+   "featured_label": "Piano solo",
+   "featured_title": "Juan Pablo Horcasitas — *Preludio: una exploración*",
+   "featured_blurb": "Sixty minutes tracing the prelude across three centuries: Bach, Chopin's *Raindrop*, Rachmaninoff, then Chávez's *Diez preludios*, Danielpour, Ellington's *Prelude to a Kiss* and Kapustin.",
+   "featured_why": "**Why it matters:** a recital with an argument rather than a set list, and the Chávez preludes are rarely played whole. Small hall, cheap seats, so it fills."
+  },
+  {
+   "date": "2026-09-04",
+   "title": "XI Concurso Angélica Morales — semifinal",
+   "url": "https://inba.gob.mx/multimedia/convocatorias/2026/CNMO/AngelicaMorales2026.pdf",
+   "venue": "Conservatorio Nacional de Música, Polanco",
+   "city": "CDMX",
+   "label": "Piano solo",
+   "tone": "a",
+   "tags": [
+    "piano"
+   ],
+   "free": true,
+   "program": "A concerto with orchestral reduction, then the first movement of a piano quintet by Dvořák, Brahms, Franck or Schumann. Quietly one of the best chamber-music days of the month, and free.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "other",
+   "time_note": "jornada"
+  },
+  {
+   "date": "2026-09-05",
+   "title": "Cuarteto Arcano — los cuartetos de Debussy y Ravel",
+   "url": "https://musica.unam.mx/calendario/evento/63294/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Both quartets in one sitting, with spoken introduction by Elena Kopylova. Repeats [Dom 6 · 12:00](https://musica.unam.mx/calendario/evento/63454/) at the Anfiteatro Simón Bolívar.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "unam",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-09-05",
+   "title": "OFCM — música mexicana, Raúl Aquiles Delgado",
+   "url": "https://www.ticketmaster.com.mx/sala-silvestre-revueltas-boletos-mexico/venue/500903",
+   "venue": "Sala Silvestre Revueltas, Ollin Yoliztli",
+   "city": "CDMX",
+   "label": "Sinfónico",
+   "tone": "a",
+   "tags": [
+    "orchestral"
+   ],
+   "free": false,
+   "program": "Blas Galindo, *Sones de mariachi*; Gabriela Ortiz, *Kauyumari*; Copland, *El Salón México*; Juventino Rosas; Márquez, *Danzón n.° 2*; Moncayo, *Huapango*. Repeats free at the Palacio Legislativo on 12 Sep with registration.",
+   "price": "~$233",
+   "also": "+ Dom 6 · 12:30",
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "ticketmaster",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-09-05",
+   "title": "Gala de ópera y música mexicana",
+   "url": "https://centroculturalteopanzolco.com/2026/08/20/gala-de-opera-y-musica-mexicana/",
+   "venue": "Sala Principal, Centro Cultural Teopanzolco",
+   "city": "Cuernavaca",
+   "label": "Ópera",
+   "tone": "b",
+   "tags": [
+    "opera"
+   ],
+   "free": false,
+   "program": "Copitzi Toledo, soprano; Gregorio Bedolla, tenor; Antonio Santoyo, piano. Mexican nationalist-era repertoire for the fiestas patrias. The only live classical date in Cuernavaca this month.",
+   "price": "$200–$350",
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "other",
+   "time": "19:00"
+  },
+  {
+   "date": "2026-09-05",
+   "title": "Colectivo TGO y Ensamble CEPROMUSIC",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/791/Gala_de_mujeres_indigenas",
+   "venue": "Palacio de Bellas Artes",
+   "city": "CDMX",
+   "label": "Contemporánea",
+   "tone": "c",
+   "tags": [
+    "contemporary"
+   ],
+   "free": false,
+   "program": "“Música experimental en la mujer de Oaxaca.”",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "palacio",
+   "time": "19:00"
+  },
+  {
+   "date": "2026-09-06",
+   "title": "Opéra d'Été — *La Cenicienta* (Massenet, *Cendrillon*)",
+   "url": "https://centroculturalteopanzolco.com/2026/08/20/opera-dete-2026-la-cenicienta-cendrillon/",
+   "venue": "Centro Cultural Teopanzolco",
+   "city": "Cuernavaca",
+   "label": "Proyección",
+   "tone": "c",
+   "tags": [
+    "screening"
+   ],
+   "free": true,
+   "program": "Screening, not a live performance. Free, limited capacity.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "other",
+   "time": "11:00"
+  },
+  {
+   "date": "2026-09-08",
+   "title": "Ópera de Bellas Artes — Ravel, *Daphnis et Chloé*",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/785/Daphnis_et_Chloe__de_Maurice_Ravel",
+   "venue": "Sala Principal, Bellas Artes",
+   "city": "CDMX",
+   "label": "Ópera",
+   "tone": "b",
+   "tags": [
+    "opera"
+   ],
+   "free": false,
+   "program": "Staged production. José Luis Castillo conducts the Orquesta y Coro del Teatro de Bellas Artes; Rodrigo Cadet prepares the chorus. Ravel's score is a ballet, so expect movement on stage rather than a concert reading.",
+   "price": "$150–$650",
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-09-10",
+   "title": "Orquesta de Cámara de Bellas Artes — “Celebraciones con México”",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/792/Celebraciones_con_Mexico",
+   "venue": "Sala Principal, Bellas Artes",
+   "city": "CDMX",
+   "label": "Orquestal",
+   "tone": "a",
+   "tags": [
+    "orchestral"
+   ],
+   "free": false,
+   "program": "Luis Manuel Sánchez conducts, with Marimba Nandayapa as soloist. Two-for-one on Thursdays through Ticketmaster.",
+   "price": "$100–$200",
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-09-10",
+   "title": "Ángel Herrera — *Relatos del corno*",
+   "url": "https://musica.unam.mx/calendario/evento/63300/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Bach, the Mozart horn quintet, the Beethoven sextet.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-09-11",
+   "title": "Final del XI Concurso Angélica Morales — con la Orquesta Sinfónica Nacional",
+   "url": "https://inba.gob.mx/multimedia/convocatorias/2026/CNMO/AngelicaMorales2026.pdf",
+   "venue": "Sala Principal, Bellas Artes",
+   "city": "CDMX",
+   "label": "Piano y orquesta",
+   "tone": "a",
+   "tags": [
+    "orchestral",
+    "piano",
+    "piano-concerto"
+   ],
+   "free": false,
+   "program": "The finalists play a complete concerto each, chosen from a list of twenty-four, with the OSN. First prize is 100,000 pesos, a Yamaha grand, an orchestral date and a recital.",
+   "price": null,
+   "also": null,
+   "on_sale": "not_yet",
+   "emphasis": 1,
+   "source": "other",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-09-12",
+   "title": "Opéra d'Été — *La Bohème*",
+   "url": "https://centroculturalteopanzolco.com/2026/08/20/opera-dete-2026-la-bohemia-la-boheme/",
+   "venue": "Centro Cultural Teopanzolco",
+   "city": "Cuernavaca",
+   "label": "Proyección",
+   "tone": "c",
+   "tags": [
+    "screening"
+   ],
+   "free": true,
+   "program": "Screening. Free, limited capacity.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "other",
+   "time": "11:00"
+  },
+  {
+   "date": "2026-09-12",
+   "title": "Neige pens'art — Dios, el Amor y los Otros en el Medioevo",
+   "url": "https://musica.unam.mx/calendario/evento/63316/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Antigua",
+   "tone": "c",
+   "tags": [
+    "early"
+   ],
+   "free": false,
+   "program": "Medieval devotional and courtly song with live illustration.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "14:00"
+  },
+  {
+   "date": "2026-09-13",
+   "title": "Ensamble Novum Antiqua Musica — *Pan et Syrinx*",
+   "url": "https://musica.unam.mx/calendario/evento/63322/",
+   "venue": "Anfiteatro Simón Bolívar, UNAM",
+   "city": "CDMX",
+   "label": "Antigua",
+   "tone": "c",
+   "tags": [
+    "early"
+   ],
+   "free": false,
+   "program": "English and French baroque cantatas and airs: Montéclair, Boismortier, Purcell, Marais.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "12:00"
+  },
+  {
+   "date": "2026-09-17",
+   "title": "Medieval MX — *Atlas Armónico*",
+   "url": "https://musica.unam.mx/calendario/evento/63329/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Antigua",
+   "tone": "c",
+   "tags": [
+    "early"
+   ],
+   "free": false,
+   "program": "Hildegard von Bingen, the Cantigas de Alfonso X, early polyphony.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-09-18",
+   "title": "Facultad de Música UV — concierto conmemorativo, 82 aniversario",
+   "url": "https://musica.unam.mx/calendario/evento/63442/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Regondi, Shostakovich, Piazzolla, Ginastera and contemporary percussion, played by Universidad Veracruzana students.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-09-19",
+   "title": "EGERIA — cantos de peregrinación",
+   "url": "https://musica.unam.mx/calendario/evento/63339/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Antigua",
+   "tone": "c",
+   "tags": [
+    "early"
+   ],
+   "free": false,
+   "program": "Medieval liturgical and secular song built around the pilgrim accounts of Egeria and Marco Polo.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-09-19",
+   "title": "OFCM — Scott Yoo dirige Ibarra y Rachmaninoff",
+   "url": "https://www.ticketmaster.com.mx/orquesta-filarmonica-de-la-ciudad-de-mexico-19-09-2026/event/3D0064D983FC0C54",
+   "venue": "Sala Silvestre Revueltas, Ollin Yoliztli",
+   "city": "CDMX",
+   "label": "Sinfónico",
+   "tone": "a",
+   "tags": [
+    "orchestral"
+   ],
+   "free": false,
+   "program": "Federico Ibarra alongside Rachmaninoff. Neither the orchestra nor Ticketmaster has published which Rachmaninoff work, or whether there is a soloist. Worth a call before buying if that decides it for you.",
+   "price": "$116.50 en 2x1",
+   "also": "+ Dom 20 · 12:30",
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "ticketmaster",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-09-19",
+   "title": "Coro de Madrigalistas de Bellas Artes — segunda gala",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/776/Segunda_Gala_Coro_de_Madrigalistas_de_Bellas_Artes",
+   "venue": "Palacio de Bellas Artes",
+   "city": "CDMX",
+   "label": "Coral",
+   "tone": "b",
+   "tags": [
+    "choral"
+   ],
+   "free": false,
+   "program": "Second gala of the INBAL chorus's season.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "palacio",
+   "time": "19:00"
+  },
+  {
+   "date": "2026-09-20",
+   "title": "Ensamble Trecento — música mundana del Trecento",
+   "url": "https://musica.unam.mx/calendario/evento/63352/",
+   "venue": "Anfiteatro Simón Bolívar, UNAM",
+   "city": "CDMX",
+   "label": "Antigua",
+   "tone": "c",
+   "tags": [
+    "early"
+   ],
+   "free": false,
+   "program": "Landini, madrigals, caccie and instrumental dances from the fourteenth century.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "12:00"
+  },
+  {
+   "date": "2026-09-20",
+   "title": "Valentina Lisitsa y Filarmonía Xalapa — Rachmaninoff y Dvořák",
+   "url": "https://boletia.com/billboards/centro-cultural-teopanzolco",
+   "venue": "Centro Cultural Teopanzolco, Cuernavaca",
+   "city": "Cuernavaca",
+   "label": "Piano y orquesta",
+   "tone": "a",
+   "tags": [
+    "orchestral",
+    "piano",
+    "piano-concerto"
+   ],
+   "free": false,
+   "program": "Rossini, obertura de *Semiramide*; Rachmaninoff, *Concierto para piano n.° 2*; Dvořák, *Sinfonía n.° 9*. Jorge Vázquez dirige.",
+   "price": "desde $450",
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "boletia",
+   "time": "13:00",
+   "featured_rank": 1,
+   "featured_label": "Piano concerto · artista visitante",
+   "featured_title": "Valentina Lisitsa toca el Segundo de Rachmaninoff",
+   "featured_blurb": "Rossini, obertura de *Semiramide*. Rachmaninoff, *Concierto para piano n.° 2 en do menor, Op. 18*. Dvořák, *Sinfonía n.° 9 “Del Nuevo Mundo”*. Filarmonía Xalapa bajo la dirección de Jorge Vázquez.",
+   "featured_why": "**Why it leads, against the piano-first order:** solo recitals normally rank above concertos here, and by that rule the two recitals below would sit first. This outranks them anyway. Lisitsa is the most significant pianist playing anywhere in this window, the Rachmaninoff Second is the work she is best known for, and it comes with a full orchestra and the *New World* after the interval.",
+   "ticket_url": "https://boletia.com/billboards/centro-cultural-teopanzolco",
+   "ticket_vendor": "Boletia"
+  },
+  {
+   "date": "2026-09-24",
+   "title": "Ensamble Il Furore — *Las Goldberg a cuatro* I",
+   "url": "https://musica.unam.mx/calendario/evento/63360/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Bach's Goldbergs for traverso, violin, viola da gamba and harpsichord, Aria to Var. 15. [Part II](https://musica.unam.mx/calendario/evento/63433/) falls Sáb 26 · 18:00.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-09-25",
+   "title": "OSN, Programa 17 — Judith Jáuregui, piano",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/777/Programa_17",
+   "venue": "Sala Principal, Bellas Artes",
+   "city": "CDMX",
+   "label": "Piano y orquesta",
+   "tone": "a",
+   "tags": [
+    "orchestral",
+    "piano",
+    "piano-concerto"
+   ],
+   "free": false,
+   "program": "Moncayo, *Llano alegre*; Falla, *Noches en los jardines de España*; Berlioz, *Sinfonía fantástica*. Ludwig Carrasco dirige.",
+   "price": "$120–$300",
+   "also": "+ Dom 27 · 12:15",
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "time": "20:00",
+   "featured_rank": 4,
+   "featured_label": "Piano y orquesta · sinfónico",
+   "featured_title": "OSN — Judith Jáuregui toca Falla, y la *Fantástica*",
+   "featured_blurb": "Moncayo, *Llano alegre*. Falla, *Noches en los jardines de España*, with the Basque pianist Judith Jáuregui. Berlioz, *Sinfonía fantástica*. Ludwig Carrasco conducts. Eighty minutes.",
+   "featured_why": "**Why it matters:** the best-built orchestral program of the month and the only piano-and-orchestra date in the window. The Falla is the right vehicle for Jáuregui, whose Spanish repertoire is the strongest part of her discography, and it is her first Mexico City appearance. At three hundred pesos top price this is the value of the season."
+  },
+  {
+   "date": "2026-09-26",
+   "title": "OFCM — Martín Lebel: Granillo, Strauss, Wagner",
+   "url": "https://www.ticketmaster.com.mx/sala-silvestre-revueltas-boletos-mexico/venue/500903",
+   "venue": "Sala Silvestre Revueltas, Ollin Yoliztli",
+   "city": "CDMX",
+   "label": "Sinfónico",
+   "tone": "b",
+   "tags": [
+    "orchestral"
+   ],
+   "free": false,
+   "program": "Preceded the same evening by a chamber prelude: Beethoven's Trio in C minor, Op. 9 no. 3, played by Gorbenko, Medina and Rafael.",
+   "price": null,
+   "also": "+ Dom 27 · 12:30",
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "ticketmaster",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-09-27",
+   "title": "Encuentro sonoro: México y China",
+   "url": "https://musica.unam.mx/calendario/evento/63587/",
+   "venue": "Sala Carlos Chávez, CCU UNAM",
+   "city": "CDMX",
+   "label": "Cámara",
+   "tone": "b",
+   "tags": [
+    "chamber"
+   ],
+   "free": false,
+   "program": "Erhu and string quartet: Li Cangxiao and Jingxu Luan with the Cuarteto Humboldt. Piazzolla, Márquez, Moncayo against Chinese repertoire. Festival CulturaUNAM.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "unam",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-11-07",
+   "title": "Kristine Opolais, soprano — recital",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/790/Kristine_Opolais",
+   "venue": "Sala Principal, Bellas Artes",
+   "city": "CDMX",
+   "label": "Artista visitante",
+   "tone": "a",
+   "tags": [
+    "recital",
+    "visiting"
+   ],
+   "free": false,
+   "program": "The Latvian soprano's first appearance in Mexico City. Program not yet announced.",
+   "price": "$600–$2,000",
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "time": "19:00"
+  },
+  {
+   "date": "2026-10-14",
+   "title": "Cuarteto Arod",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/768/Cuarteto_Arod",
+   "venue": "Palacio de Bellas Artes",
+   "city": "CDMX",
+   "label": "Cuarteto",
+   "tone": "b",
+   "tags": [
+    "cervantino",
+    "chamber"
+   ],
+   "free": false,
+   "program": "The French quartet on the Cervantino circuit. One of the two strongest chamber dates of the autumn.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "Ensemble Pygmalion",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/766/Ensamble_Pygmalion",
+   "venue": "Palacio de Bellas Artes",
+   "city": "CDMX",
+   "label": "Antigua",
+   "tone": "b",
+   "tags": [
+    "cervantino",
+    "early"
+   ],
+   "free": false,
+   "program": "Raphaël Pichon's ensemble, also on the Cervantino circuit.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "time": "20:00"
+  },
+  {
+   "date": "2026-10-04",
+   "title": "Ópera de Bellas Artes — Puccini, *Tosca*",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/787/Tosca__de_Giacomo_Puccini",
+   "venue": "Sala Principal, Bellas Artes",
+   "city": "CDMX",
+   "label": "Ópera",
+   "tone": "b",
+   "tags": [
+    "opera"
+   ],
+   "free": false,
+   "program": "The autumn's main opera production.",
+   "price": null,
+   "also": "4 · 6 · 8 · 11 · 13 oct",
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "end_date": "2026-10-13"
+  },
+  {
+   "date": "2026-11-14",
+   "title": "OFCM — Scott Yoo dirige la Quinta de Mahler",
+   "url": "https://www.ticketmaster.com.mx/sala-silvestre-revueltas-boletos-mexico/venue/500903",
+   "venue": "Ollin Yoliztli",
+   "city": "CDMX",
+   "label": "Sinfónico",
+   "tone": "a",
+   "tags": [
+    "orchestral"
+   ],
+   "free": false,
+   "program": "14 and 15 Nov at Ollin Yoliztli, then again on 22 Nov at 17:00 in the Palacio de Bellas Artes. The Bellas Artes performance is the one to want.",
+   "price": null,
+   "also": "15 y 22 nov",
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "ticketmaster",
+   "end_date": "2026-11-22",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-10-24",
+   "title": "OFCM — Alice K. Dade toca el concierto para flauta de Khachaturian",
+   "url": "https://www.ticketmaster.com.mx/sala-silvestre-revueltas-boletos-mexico/venue/500903",
+   "venue": "Sala Silvestre Revueltas, Ollin Yoliztli",
+   "city": "CDMX",
+   "label": "Concierto solista",
+   "tone": "b",
+   "tags": [
+    "orchestral",
+    "soloist"
+   ],
+   "free": false,
+   "program": "With a chamber prelude: the Brahms Trio in B major, Op. 8. Repeats Sun 25 at 12:30.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 0,
+   "source": "ticketmaster",
+   "time": "18:00"
+  },
+  {
+   "date": "2026-10-16",
+   "title": "OSN, Programa 18 — Giuseppe Ettorre, contrabajo",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/778/Programa_18",
+   "venue": "Sala Principal, Bellas Artes",
+   "city": "CDMX",
+   "label": "Sinfónico",
+   "tone": "a",
+   "tags": [
+    "orchestral"
+   ],
+   "free": false,
+   "program": "Ludwig Carrasco conducts; the La Scala principal bass as soloist.",
+   "price": null,
+   "also": null,
+   "on_sale": "unknown",
+   "emphasis": 1,
+   "source": "palacio",
+   "end_date": "2026-10-18"
+  }
+ ],
+ "watch": [
+  {
+   "kind": "none",
+   "tag": "Aún no\na la venta",
+   "title": "Final del XI Concurso Nacional de Piano Angélica Morales — Yamaha",
+   "url": "https://inba.gob.mx/multimedia/convocatorias/2026/CNMO/AngelicaMorales2026.pdf",
+   "body": "Six finalists, a full concerto each, with the Orquesta Sinfónica Nacional. Ticketmaster has the date listed but shows no buy button yet, so the on-sale has not happened. The highest-value thing on this page to catch early.",
+   "when_text": "VIE 11 SEP · 20:00 · Palacio de Bellas Artes",
+   "expires_on": "2026-09-11"
+  },
+  {
+   "kind": "soon",
+   "tag": "Venta general\n28 ago 11:00",
+   "title": "Orquesta de Cámara de Bellas Artes — Programa 1",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/792/Celebraciones_con_Mexico",
+   "body": "General sale opens Friday at 11:00. Marimba Nandayapa is the soloist. Thursday performances carry a two-for-one on Ticketmaster.",
+   "when_text": "JUE 10 SEP · 20:00 · Sala Principal, Bellas Artes · $100–$200",
+   "expires_on": "2026-09-10"
+  },
+  {
+   "kind": "low",
+   "tag": "Poca\ndisponibilidad",
+   "title": "Puccini, *Tosca* — Ópera de Bellas Artes",
+   "url": "https://palacio.inba.gob.mx/cartelera/informacion/787/Tosca__de_Giacomo_Puccini",
+   "body": "Ticketmaster flags 4, 8 and 11 October as thin. The 6th and the 13th are still open. If you want *Tosca*, take a midweek date rather than waiting for a Sunday to reappear.",
+   "when_text": "4 · 6 · 8 · 11 · 13 OCT · Sala Principal, Bellas Artes",
+   "expires_on": "2026-10-13"
+  },
+  {
+   "kind": "new",
+   "tag": "Nuevo en\neste barrido",
+   "title": "La temporada de otoño de la OFCM, completa y a la venta",
+   "url": null,
+   "body": "Fourteen programs from September to December at the Sala Silvestre Revueltas, none of it visible on the orchestra's own website. Includes Scott Yoo conducting Rachmaninoff on 19 and 20 September, and Mahler's Fifth in November. General seats run about $233, or $116.50 on the Thursday two-for-one.",
+   "when_text": "DESDE 5 SEP · Sala Silvestre Revueltas, Ollin Yoliztli",
+   "expires_on": "2026-12-31"
+  }
+ ],
+ "sweep": {
+  "source": "seed:artifact-v6",
+  "created_at": "2026-08-25",
+  "notes": "Imported from the published page (sweep of 25 Aug 2026). Past events are kept for history and hidden by the site automatically."
+ }
+}

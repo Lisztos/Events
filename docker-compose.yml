@@ -1,0 +1,27 @@
+# The app only. Postgres already runs in its own container; this service joins
+# that container's Docker network and reaches it by container name.
+services:
+  web:
+    build: .
+    image: cartelera-clasica:latest
+    container_name: cartelera-clasica
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
+      SITE_URL: ${SITE_URL:-}
+    ports:
+      # Host loopback only, for local checks. The reverse proxy reaches the
+      # app by container name over the proxy network: cartelera-clasica:3000.
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+    networks:
+      - db
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-server_network}
+  db:
+    external: true
+    name: ${DOCKER_NETWORK:?set DOCKER_NETWORK in .env}
