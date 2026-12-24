@@ -94,7 +94,7 @@ docker compose up -d --build
 - Migrations run automatically on every start, before the server (`docker-entrypoint.sh`). The
   migration script waits for Postgres and holds an advisory lock, so several instances can start
   at once.
-- Point the reverse proxy at `http://cartelera-clasica:3000`. The app is also bound to
+- Point the reverse proxy at `http://events:3000`. The app is also bound to
   `127.0.0.1:${APP_PORT}` on the host for local checks.
 - The container runs as a non-root user and reports health through `/api/health`.
 - After changing `.env`, run `docker compose up -d` again. A plain `docker restart` keeps the old

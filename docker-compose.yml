@@ -6,7 +6,7 @@ services:
   web:
     build: .
     image: cartelera-clasica:latest
-    container_name: cartelera-clasica
+    container_name: events
     restart: unless-stopped
     environment:
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env}
@@ -14,7 +14,7 @@ services:
       SITE_URL: ${SITE_URL:-}
     ports:
       # Host loopback only, for local checks. The reverse proxy reaches the
-      # app by container name over the proxy network: cartelera-clasica:3000.
+      # app by container name over the proxy network: events:3000.
       - "127.0.0.1:${APP_PORT:-3100}:3000"
     networks:
       - db
