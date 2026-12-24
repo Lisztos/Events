@@ -1,0 +1,124 @@
+# Cartelera Clásica
+
+A digest of classical concerts in Mexico City and Cuernavaca, ranked piano first: solo piano and
+concertos, then orchestras, chamber music, recitals and opera. Every listing links to the venue
+and, where there is one, straight to the ticket page.
+
+The site does not scrape anything itself. A scheduled sweep reads the venue calendars, builds a JSON
+file and posts it to the site. The site validates it, stores it in Postgres and serves it as a web
+page, a calendar feed and a JSON API.
+
+## How it works
+
+```
+sweep (scheduled)  ──POST /api/ingest──▶  Next.js app  ──▶  Postgres
+                     Bearer token                │
+                                                 ├──▶  /              web page
+                                                 ├──▶  /calendar.ics  calendar feed
+                                                 └──▶  /api/concerts  JSON
+```
+
+- **Ingest** (`lib/ingest.ts`): validates every field, then writes everything in one transaction.
+  Any error rejects the whole request, so a bad sweep never half-applies. Omitted fields keep their
+  stored value and `null` clears them.
+- **Page** (`app/page.tsx`): the next 30 days by month, a "Further out" section, up to five featured
+  concerts, ticket alerts, and filters for piano, orchestra, chamber, opera, Cuernavaca and free
+  entry. It warns when the last sweep is more than 10 days old.
+- **Dates**: all "today" logic uses Mexico City time (`lib/dates.ts`). Past concerts stay in the
+  database and drop off the page automatically.
+
+## Endpoints
+
+| Path | Method | Notes |
+|---|---|---|
+| `/` | GET | The page. `?f=piano`, `orq`, `cam`, `opera`, `cuer` or `libre` filters it. |
+| `/calendar.ics` | GET | iCalendar feed of upcoming concerts; takes the same `?f=` filter. |
+| `/api/concerts` | GET | Upcoming concerts as JSON; takes the same `?f=` filter. |
+| `/api/health` | GET | `{"ok":true}` when the database answers. Used by the Docker healthcheck. |
+| `/api/ingest` | POST | Writes a sweep. Requires `Authorization: Bearer <ADMIN_TOKEN>`. |
+
+The JSON format for `/api/ingest`, its validation rules, its responses and the prompt used for the
+scheduled sweep are documented in [SWEEP.md](SWEEP.md).
+
+## Stack
+
+- Next.js 16 (App Router, standalone output), React 19, TypeScript
+- Postgres through `pg`, with plain SQL and no ORM
+- Node 22 or later
+
+## Configuration
+
+Copy `.env.example` to `.env` and fill it in. `.env` is ignored by git.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `DATABASE_URL` | yes | Postgres connection string. |
+| `ADMIN_TOKEN` | yes | Bearer token for `/api/ingest`. Generate with `openssl rand -hex 32`. |
+| `SITE_URL` | no | Public URL, used for Open Graph tags and calendar event IDs. |
+| `DOCKER_NETWORK` | Docker | Existing network the Postgres container is on. |
+| `PROXY_NETWORK` | Docker | Existing network the reverse proxy is on. Default `server_network`. |
+| `APP_PORT` | Docker | Host port bound on 127.0.0.1. Default `3100`. |
+
+## Running locally
+
+You need a Postgres database you can reach.
+
+```sh
+npm ci
+export DATABASE_URL=postgres://user:password@localhost:5432/cartelera
+export ADMIN_TOKEN=$(openssl rand -hex 32)
+npm run migrate     # applies migrations/*.sql
+npm run dev         # http://localhost:3000
+```
+
+Load the seed data (mostly past events, kept for reference):
+
+```sh
+SITE_URL=http://localhost:3000 scripts/push.sh sweeps/seeds.json
+```
+
+`npm run typecheck` runs the TypeScript compiler. There are fixtures in `tests/fixtures/` but no
+test files yet.
+
+## Deploying with Docker
+
+`docker-compose.yml` runs only the app. It expects Postgres to be running already in its own
+container, and joins two existing Docker networks: the database's (`DOCKER_NETWORK`) and the
+reverse proxy's (`PROXY_NETWORK`).
+
+```sh
+cp .env.example .env    # then fill it in
+docker compose up -d --build
+```
+
+- Migrations run automatically on every start, before the server (`docker-entrypoint.sh`). The
+  migration script waits for Postgres and holds an advisory lock, so several instances can start
+  at once.
+- Point the reverse proxy at `http://cartelera-clasica:3000`. The app is also bound to
+  `127.0.0.1:${APP_PORT}` on the host for local checks.
+- The container runs as a non-root user and reports health through `/api/health`.
+- After changing `.env`, run `docker compose up -d` again. A plain `docker restart` keeps the old
+  environment.
+
+## Posting a sweep
+
+```sh
+SITE_URL=https://your-site.example ADMIN_TOKEN=... scripts/push.sh sweeps/2026-12-23.json
+```
+
+The script prints the response and exits non-zero on failure. On a validation error nothing is
+written, and the response lists each problem with its location in the file. Sweep files are kept
+in `sweeps/` as a record of what was posted.
+
+## Project layout
+
+```
+app/            pages and API routes
+components/     page sections (concert row, featured, ticket watch)
+lib/            database, ingest validation, queries, dates, iCalendar, inline markup
+migrations/     SQL migrations, applied in filename order
+scripts/        migrate.mjs (migrations), push.sh (post a sweep)
+sweeps/         sweep files that have been posted
+tests/fixtures/ sample ingest payloads
+SWEEP.md        sweep JSON format and the sweep prompt
+```
