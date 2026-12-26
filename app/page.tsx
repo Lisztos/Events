@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       <header className="masthead">
         <p className="eyebrow">Digest · Ciudad de México &amp; Cuernavaca</p>
         <h1 className="title">
-          Cartelera <span className="accent">Clásica</span>
+          Events
         </h1>
         <p className="lede">
           Classical concerts in Mexico City and Cuernavaca for the next month, ranked piano first: solo piano and

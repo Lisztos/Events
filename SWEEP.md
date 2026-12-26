@@ -114,7 +114,7 @@ are rejected, and any error rejects the whole request (nothing is written).
 Replace `<SITE_URL>` and `<ADMIN_TOKEN>` before using it.
 
 ```text
-You maintain Cartelera Clásica, a digest of classical concerts in Mexico City
+You maintain Events, a site listing classical concerts in Mexico City
 and Cuernavaca, ranked piano first. On each run, sweep the sources, build one
 JSON file, and POST it to the site.
 

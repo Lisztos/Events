@@ -1,4 +1,4 @@
-# Cartelera Clásica
+# Events
 
 A digest of classical concerts in Mexico City and Cuernavaca, ranked piano first: solo piano and
 concertos, then orchestras, chamber music, recitals and opera. Every listing links to the venue

@@ -7,18 +7,18 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: "Cartelera Clásica",
+  title: "Events",
   description,
   alternates: { types: { "text/calendar": "/calendar.ics" } },
   openGraph: {
-    title: "Cartelera Clásica",
+    title: "Events",
     description,
     type: "website",
     locale: "es_MX",
-    siteName: "Cartelera Clásica",
+    siteName: "Events",
     url: "/",
   },
-  twitter: { card: "summary", title: "Cartelera Clásica", description },
+  twitter: { card: "summary", title: "Events", description },
 };
 
 export const viewport: Viewport = {

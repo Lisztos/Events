@@ -65,7 +65,7 @@ export function buildIcs(concerts: Concert[], opts: { name: string; host: string
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Cartelera Clasica//ES",
+    "PRODID:-//Events//ES",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(opts.name)}`,

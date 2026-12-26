@@ -10,12 +10,12 @@ export async function GET(req: Request) {
   const f = parseFilter(url.searchParams.get("f"));
   const concerts = await upcomingConcerts(todayMx(), f);
   const label = f ? ` · ${FILTERS.find((x) => x.key === f)!.label}` : "";
-  const host = process.env.SITE_URL ? new URL(process.env.SITE_URL).hostname : "cartelera-clasica";
-  const body = buildIcs(concerts, { name: `Cartelera Clásica${label}`, host });
+  const host = process.env.SITE_URL ? new URL(process.env.SITE_URL).hostname : "events";
+  const body = buildIcs(concerts, { name: `Events${label}`, host });
   return new Response(body, {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": 'inline; filename="cartelera-clasica.ics"',
+      "Content-Disposition": 'inline; filename="events.ics"',
       "Cache-Control": "public, max-age=300, s-maxage=300",
     },
   });
