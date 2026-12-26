@@ -150,6 +150,100 @@ a:hover {
   font-size: 15.5px;
 }
 
+/* City switcher (city pages) */
+.cities {
+  margin-top: 24px;
+}
+
+.cities-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cities-all {
+  margin-left: 6px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Default city control */
+.default-city {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.default-city-on {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.linkish {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.linkish:hover {
+  color: var(--accent);
+}
+
+/* City picker */
+.city-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 32px;
+}
+
+.city-card {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.city-link {
+  display: block;
+  text-decoration: none;
+}
+
+.city-name {
+  display: block;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.city-link:hover .city-name {
+  color: var(--accent);
+}
+
+.city-region {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.city-stats {
+  margin-top: 10px;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Sections */
 .section {
   padding-top: clamp(40px, 7vw, 72px);

@@ -26,7 +26,6 @@ export function DateRail({ c }: { c: Concert }) {
 export function Chips({ c }: { c: Concert }) {
   const chips = [];
   if (c.label) chips.push(<span key="l" className={`chip chip--${c.tone}`}>{c.label}</span>);
-  if (c.city === "Cuernavaca") chips.push(<span key="cu" className="chip chip--c">Cuernavaca</span>);
   if (c.tags.includes("cervantino")) chips.push(<span key="ce" className="chip chip--c">Cervantino</span>);
   if (c.free) chips.push(<span key="f" className="chip chip--free">Entrada libre</span>);
   if (c.on_sale === "not_yet") {

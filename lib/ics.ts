@@ -1,22 +1,11 @@
-import { addDays } from "./dates.ts";
+import { addDays, zonedToUtc } from "./dates.ts";
 import { stripMarkup } from "./markup.tsx";
 import type { Concert } from "./types.ts";
 
-// RFC 5545 feed. Timed events use TZID=America/Mexico_City; runs and entries
-// without a time are all-day events. Mexico City has had no DST since 2022,
-// so the VTIMEZONE is a single fixed UTC-6 rule.
-
-const VTIMEZONE = [
-  "BEGIN:VTIMEZONE",
-  "TZID:America/Mexico_City",
-  "BEGIN:STANDARD",
-  "DTSTART:19700101T000000",
-  "TZOFFSETFROM:-0600",
-  "TZOFFSETTO:-0600",
-  "TZNAME:CST",
-  "END:STANDARD",
-  "END:VTIMEZONE",
-];
+// RFC 5545 feed. Timed events are written in UTC, converted from the city's
+// local time with its time zone rules, so a feed can mix cities in different
+// zones without VTIMEZONE blocks. Runs and entries without a time are all-day
+// events, which are dates and need no conversion.
 
 const DEFAULT_DURATION_MIN = 120;
 
@@ -53,15 +42,15 @@ function utcStamp(d: Date): string {
   return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 }
 
-function localPlusMinutes(date: string, time: string, minutes: number): string {
-  const [h, m] = time.split(":").map(Number);
-  const total = h * 60 + m + minutes;
-  const d = addDays(date, Math.floor(total / 1440));
-  const mm = total % 1440;
-  return `${compactDate(d)}T${String(Math.floor(mm / 60)).padStart(2, "0")}${String(mm % 60).padStart(2, "0")}00`;
+/** UTC timestamp of a local time in a city, plus some minutes. */
+function utcAt(date: string, time: string, tz: string, plusMinutes: number): string {
+  return utcStamp(new Date(zonedToUtc(date, time, tz).getTime() + plusMinutes * 60_000));
 }
 
-export function buildIcs(concerts: Concert[], opts: { name: string; host: string }): string {
+export function buildIcs(
+  concerts: Concert[],
+  opts: { name: string; host: string; timezone?: string | null },
+): string {
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -69,10 +58,9 @@ export function buildIcs(concerts: Concert[], opts: { name: string; host: string
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(opts.name)}`,
-    "X-WR-TIMEZONE:America/Mexico_City",
+    ...(opts.timezone ? [`X-WR-TIMEZONE:${opts.timezone}`] : []),
     "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
     "X-PUBLISHED-TTL:PT12H",
-    ...VTIMEZONE,
   ];
 
   for (const c of concerts) {
@@ -96,12 +84,12 @@ export function buildIcs(concerts: Concert[], opts: { name: string; host: string
     } else {
       const t = c.time!.slice(0, 5);
       lines.push(
-        `DTSTART;TZID=America/Mexico_City:${localPlusMinutes(c.date, t, 0)}`,
-        `DTEND;TZID=America/Mexico_City:${localPlusMinutes(c.date, t, DEFAULT_DURATION_MIN)}`,
+        `DTSTART:${utcAt(c.date, t, c.city_timezone, 0)}`,
+        `DTEND:${utcAt(c.date, t, c.city_timezone, DEFAULT_DURATION_MIN)}`,
       );
     }
     lines.push(`SUMMARY:${escapeText(stripMarkup(c.title))}`);
-    const where = [c.venue, c.city === "Cuernavaca" ? "Cuernavaca, Morelos" : "Ciudad de México"].filter(Boolean).join(", ");
+    const where = [c.venue, c.city_name, c.city_region].filter(Boolean).join(", ");
     lines.push(`LOCATION:${escapeText(where)}`);
     if (desc) lines.push(`DESCRIPTION:${escapeText(desc)}`);
     if (link) lines.push(`URL:${link}`);

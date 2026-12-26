@@ -10,7 +10,11 @@ export interface Concert {
   title: string;
   url: string | null;
   venue: string | null;
-  city: "CDMX" | "Cuernavaca";
+  /** City slug. */
+  city: string;
+  city_name: string;
+  city_region: string | null;
+  city_timezone: string;
   label: string | null;
   tone: "a" | "b" | "c";
   tags: string[];
@@ -31,8 +35,22 @@ export interface Concert {
   updated_at: Date;
 }
 
+export interface CitySource {
+  name: string;
+  url: string;
+}
+
+export interface City {
+  slug: string;
+  name: string;
+  region: string | null;
+  timezone: string;
+  sources: CitySource[];
+}
+
 export interface WatchItem {
   slug: string;
+  city: string;
   kind: WatchKind;
   tag: string;
   title: string;
@@ -44,6 +62,7 @@ export interface WatchItem {
 
 export interface Sweep {
   source: string | null;
+  cities: string[];
   concerts_seen: number;
   notes: string | null;
   created_at: Date;

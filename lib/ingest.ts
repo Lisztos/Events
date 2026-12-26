@@ -1,12 +1,15 @@
 import type { PoolClient } from "pg";
 import { pool } from "./db.ts";
-import { isValidDate, todayMx } from "./dates.ts";
+import { isValidDate, isValidTimeZone, todayMx } from "./dates.ts";
 
 // POST /api/ingest: validate everything, then upsert in one transaction.
 // Omitted fields keep their stored value; null clears (or resets to the
 // column default for NOT NULL columns). Any error rolls back the lot.
 
-type Kind = "text" | "date" | "time" | "url" | "bool" | "tags" | "slug" | { enum: readonly string[] } | { int: [number, number] };
+type Kind =
+  | "text" | "date" | "time" | "url" | "bool" | "tags" | "slug"
+  | "city" | "cities" | "timezone" | "sources"
+  | { enum: readonly string[] } | { int: [number, number] };
 
 interface Field {
   kind: Kind;
@@ -25,7 +28,7 @@ const CONCERT_FIELDS: Record<string, Field> = {
   title: { kind: "text", required: true },
   url: { kind: "url" },
   venue: { kind: "text" },
-  city: { kind: { enum: ["CDMX", "Cuernavaca"] }, hasDefault: true },
+  city: { kind: "city", required: true },
   label: { kind: "text" },
   tone: { kind: { enum: ["a", "b", "c"] }, hasDefault: true },
   tags: { kind: "tags", hasDefault: true },
@@ -49,6 +52,7 @@ const CONCERT_FIELDS: Record<string, Field> = {
 
 const WATCH_FIELDS: Record<string, Field> = {
   slug: { kind: "slug", required: true },
+  city: { kind: "city", required: true },
   kind: { kind: { enum: ["none", "soon", "low", "new"] }, required: true },
   tag: { kind: "text", required: true },
   title: { kind: "text", required: true },
@@ -59,8 +63,20 @@ const WATCH_FIELDS: Record<string, Field> = {
   active: { kind: "bool", hasDefault: true },
 };
 
-const CONCERT_NEW_REQUIRED = ["date", "title"];
-const WATCH_NEW_REQUIRED = ["title", "tag", "kind"];
+const CITY_FIELDS: Record<string, Field> = {
+  slug: { kind: "slug", required: true },
+  name: { kind: "text", required: true },
+  region: { kind: "text" },
+  timezone: { kind: "timezone", required: true },
+  sources: { kind: "sources", hasDefault: true },
+};
+
+const CONCERT_NEW_REQUIRED = ["date", "title", "city"];
+const WATCH_NEW_REQUIRED = ["title", "tag", "kind", "city"];
+const CITY_NEW_REQUIRED = ["name", "timezone"];
+/** City slugs that would collide with the site's own paths. */
+const RESERVED_CITY_SLUGS = new Set(["api", "prefs", "calendar"]);
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 5000;
 const MAX_ITEMS = 2000;
 
@@ -70,6 +86,7 @@ export interface IngestError {
 }
 
 export interface Counts {
+  cities: { inserted: number; updated: number };
   concerts: { inserted: number; updated: number };
   watch: { inserted: number; updated: number };
   hidden: number;
@@ -106,9 +123,37 @@ function checkValue(kind: Kind, v: unknown): string | null {
       if (typeof v !== "string") return "must be a string";
       return v.length > MAX_TEXT ? `must be at most ${MAX_TEXT} characters` : null;
     case "slug":
-      return typeof v === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) && v.length <= 120
+      return typeof v === "string" && SLUG_RE.test(v) && v.length <= 120
         ? null
         : "must be lowercase letters, digits and single hyphens";
+    case "city":
+      // Matched case-insensitively, so "CDMX" and "cdmx" name the same city.
+      return typeof v === "string" && SLUG_RE.test(v.toLowerCase()) && v.length <= 60
+        ? null
+        : "must be a city slug (letters, digits and single hyphens)";
+    case "cities":
+      if (!Array.isArray(v) || v.length > 50) return "must be an array of city slugs";
+      for (const c of v) {
+        if (typeof c !== "string" || !SLUG_RE.test(c.toLowerCase())) {
+          return `must be an array of city slugs (bad value: ${JSON.stringify(c)})`;
+        }
+      }
+      return null;
+    case "timezone":
+      return typeof v === "string" && isValidTimeZone(v)
+        ? null
+        : "must be an IANA time zone name, e.g. America/Mexico_City or Europe/Berlin";
+    case "sources": {
+      const bad = "must be an array of { \"name\", \"url\" } objects with http(s) URLs";
+      if (!Array.isArray(v) || v.length > 30) return bad;
+      for (const x of v) {
+        if (typeof x !== "object" || x === null || Array.isArray(x)) return bad;
+        const keys = Object.keys(x);
+        if (keys.length !== 2 || !keys.includes("name") || !keys.includes("url")) return bad;
+        if (checkValue("text", (x as Row).name) || checkValue("url", (x as Row).url)) return bad;
+      }
+      return null;
+    }
     case "date":
       return typeof v === "string" && isValidDate(v) ? null : "must be a real date as YYYY-MM-DD";
     case "time":
@@ -132,6 +177,13 @@ function checkValue(kind: Kind, v: unknown): string | null {
       }
       return null;
   }
+}
+
+function normalize(kind: Kind, v: unknown): unknown {
+  if (kind === "tags") return [...new Set(v as string[])];
+  if (kind === "city") return (v as string).toLowerCase();
+  if (kind === "cities") return [...new Set((v as string[]).map((c) => c.toLowerCase()))];
+  return v;
 }
 
 /** Shape-check one item. Returns the cleaned object (only known keys). */
@@ -159,7 +211,7 @@ function validateItem(
     }
     const msg = checkValue(field.kind, value);
     if (msg) errors.push({ where: `${where} (${key})`, message: msg });
-    else out[key] = key === "tags" ? [...new Set(value as string[])] : value;
+    else out[key] = normalize(field.kind, value);
   }
   return out;
 }
@@ -186,7 +238,12 @@ export function sweepCreatedAt(v: unknown, now: Date = new Date()): { value: str
 }
 
 function zeroCounts(): Counts {
-  return { concerts: { inserted: 0, updated: 0 }, watch: { inserted: 0, updated: 0 }, hidden: 0 };
+  return {
+    cities: { inserted: 0, updated: 0 },
+    concerts: { inserted: 0, updated: 0 },
+    watch: { inserted: 0, updated: 0 },
+    hidden: 0,
+  };
 }
 
 export async function ingest(body: unknown): Promise<IngestResult> {
@@ -199,7 +256,9 @@ export async function ingest(body: unknown): Promise<IngestResult> {
   }
   const b = body as Row;
   for (const key of Object.keys(b)) {
-    if (!["concerts", "watch", "hide", "sweep"].includes(key)) errors.push({ where: key, message: "unknown top-level key" });
+    if (!["cities", "concerts", "watch", "hide", "sweep"].includes(key)) {
+      errors.push({ where: key, message: "unknown top-level key" });
+    }
   }
   const list = (key: string): unknown[] => {
     const v = b[key];
@@ -213,6 +272,22 @@ export async function ingest(body: unknown): Promise<IngestResult> {
   };
 
   // 1. Shape validation.
+  const cities: Row[] = [];
+  list("cities").forEach((raw, i) => {
+    const where = `cities[${i}]`;
+    const c = validateItem(raw, where, CITY_FIELDS, errors);
+    if (!c) return;
+    if (c.slug === undefined) {
+      errors.push({ where: `${where} (slug)`, message: "missing" });
+      return;
+    }
+    if (RESERVED_CITY_SLUGS.has(c.slug as string)) {
+      errors.push({ where: `${where} (slug)`, message: `"${c.slug}" is reserved; pick another slug` });
+      return;
+    }
+    cities.push({ ...c, __where: where });
+  });
+
   const concerts: Row[] = [];
   list("concerts").forEach((raw, i) => {
     const where = `concerts[${i}]`;
@@ -256,7 +331,12 @@ export async function ingest(body: unknown): Promise<IngestResult> {
   if (b.sweep !== undefined && b.sweep !== null) {
     const isObj = typeof b.sweep === "object" && !Array.isArray(b.sweep);
     const { created_at, ...rest } = isObj ? (b.sweep as Row) : ({} as Row);
-    const s = validateItem(isObj ? rest : b.sweep, "sweep", { source: { kind: "text" }, notes: { kind: "text" } }, errors);
+    const s = validateItem(
+      isObj ? rest : b.sweep,
+      "sweep",
+      { source: { kind: "text" }, notes: { kind: "text" }, cities: { kind: "cities" } },
+      errors,
+    );
     if (s) sweep = s;
     if (created_at !== undefined && created_at !== null) {
       const r = sweepCreatedAt(created_at);
@@ -265,7 +345,7 @@ export async function ingest(body: unknown): Promise<IngestResult> {
     }
   }
 
-  for (const items of [concerts, watch]) {
+  for (const items of [cities, concerts, watch]) {
     const seen = new Map<string, string>();
     for (const it of items) {
       const prev = seen.get(it.slug as string);
@@ -282,11 +362,43 @@ export async function ingest(body: unknown): Promise<IngestResult> {
     await client.query("BEGIN");
     await client.query("SELECT pg_advisory_xact_lock(728190334202)");
 
-    const existingConcerts = await loadExisting(client, "concerts", "slug, date, end_date", [
+    const existingConcerts = await loadExisting(client, "concerts", "slug, date, end_date, city", [
       ...concerts.map((c) => c.slug as string),
       ...hide,
     ]);
-    const existingWatch = await loadExisting(client, "watch_items", "slug", watch.map((w) => w.slug as string));
+    const existingWatch = await loadExisting(client, "watch_items", "slug, city", watch.map((w) => w.slug as string));
+
+    // Cities: every city referenced must exist already or be created in this request.
+    const referenced = new Set<string>([
+      ...concerts.map((c) => c.city as string | undefined),
+      ...watch.map((w) => w.city as string | undefined),
+      ...((sweep.cities as string[] | undefined) ?? []),
+    ].filter((c): c is string => typeof c === "string"));
+    const existingCities = await loadExisting(client, "cities", "slug", [
+      ...cities.map((c) => c.slug as string),
+      ...referenced,
+    ]);
+    const incomingCities = new Set(cities.map((c) => c.slug as string));
+    for (const c of cities) {
+      if (!existingCities.has(c.slug as string)) {
+        for (const k of CITY_NEW_REQUIRED) {
+          if (c[k] === undefined) errors.push({ where: `${c.__where} (${k})`, message: "required for a new city" });
+        }
+      }
+    }
+    const unknownCity = (slug: unknown) =>
+      typeof slug === "string" && !existingCities.has(slug) && !incomingCities.has(slug);
+    for (const it of [...concerts, ...watch]) {
+      if (unknownCity(it.city)) {
+        errors.push({
+          where: `${it.__where} (city)`,
+          message: `no city "${it.city}"; add it under "cities" with a name and timezone`,
+        });
+      }
+    }
+    ((sweep.cities as string[] | undefined) ?? []).forEach((c, i) => {
+      if (unknownCity(c)) errors.push({ where: `sweep (cities[${i}])`, message: `no city "${c}"` });
+    });
 
     for (const c of concerts) {
       const prev = existingConcerts.get(c.slug as string);
@@ -319,6 +431,11 @@ export async function ingest(body: unknown): Promise<IngestResult> {
     }
 
     const counts = zeroCounts();
+    for (const c of cities) {
+      const exists = existingCities.has(c.slug as string);
+      await write(client, "cities", CITY_FIELDS, c, exists, []);
+      counts.cities[exists ? "updated" : "inserted"]++;
+    }
     for (const c of concerts) {
       const exists = existingConcerts.has(c.slug as string);
       await write(client, "concerts", CONCERT_FIELDS, c, exists, ["last_seen_at"]);
@@ -333,9 +450,15 @@ export async function ingest(body: unknown): Promise<IngestResult> {
       const r = await client.query("UPDATE concerts SET hidden = true, updated_at = now() WHERE slug = ANY($1)", [hide]);
       counts.hidden = r.rowCount ?? 0;
     }
+    // The cities this sweep covered: those named in sweep.cities plus every
+    // city a concert or watch item in it belongs to.
+    const covered = new Set<string>((sweep.cities as string[] | undefined) ?? []);
+    for (const c of concerts) covered.add((c.city ?? existingConcerts.get(c.slug as string)?.city) as string);
+    for (const w of watch) covered.add((w.city ?? existingWatch.get(w.slug as string)?.city) as string);
     await client.query(
-      "INSERT INTO sweeps (source, concerts_seen, notes, created_at) VALUES ($1, $2, $3, COALESCE($4::timestamptz, now()))",
-      [sweep.source ?? null, concerts.length, sweep.notes ?? null, sweptAt],
+      `INSERT INTO sweeps (source, concerts_seen, notes, cities, created_at)
+       VALUES ($1, $2, $3, $4, COALESCE($5::timestamptz, now()))`,
+      [sweep.source ?? null, concerts.length, sweep.notes ?? null, [...covered].sort(), sweptAt],
     );
     await client.query("COMMIT");
     return { ok: true, counts };
@@ -368,7 +491,8 @@ async function write(
   const params: unknown[] = [];
   const value = (k: string) => {
     if (item[k] === null && fields[k].hasDefault) return "DEFAULT";
-    params.push(item[k]);
+    // jsonb columns take JSON text; pg would send a JS array as a Postgres array.
+    params.push(fields[k].kind === "sources" ? JSON.stringify(item[k]) : item[k]);
     return `$${params.length}`;
   };
   if (!exists) {

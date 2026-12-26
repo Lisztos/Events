@@ -18,7 +18,7 @@ export function Featured({ concerts }: { concerts: Concert[] }) {
       </h2>
       <ol className="featured">
         {concerts.map((c, i) => {
-          const where = [c.venue, c.city === "Cuernavaca" ? "Cuernavaca" : null].filter(Boolean).join(", ");
+          const where = c.venue ?? "";
           const label = c.featured_label ?? c.label;
           return (
             <li key={c.slug} className="feat">

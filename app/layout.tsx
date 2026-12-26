@@ -3,7 +3,8 @@ import "./globals.css";
 
 const siteUrl = process.env.SITE_URL;
 const description =
-  "Conciertos de música clásica en la Ciudad de México y Cuernavaca, con el piano primero: fechas, programas, precios y estado de la venta de boletos.";
+  "Conciertos de música clásica por ciudad, con el piano primero: " +
+  "fechas, programas, precios y estado de la venta de boletos.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,

@@ -10,15 +10,30 @@ Never put the token in a sweep file or commit it.
 
 ## JSON structure
 
-One object with four optional keys: `sweep`, `concerts`, `watch`, `hide`. Unknown keys anywhere
-are rejected, and any error rejects the whole request (nothing is written).
+One object with five optional keys: `sweep`, `cities`, `concerts`, `watch`, `hide`. Unknown keys
+anywhere are rejected, and any error rejects the whole request (nothing is written).
 
 ```json
 {
   "sweep": {
     "source": "claude-desktop",
+    "cities": ["cdmx", "cuernavaca"],
     "notes": "Sources that failed or were skipped, anything odd."
   },
+  "cities": [
+    {
+      "slug": "berlin",
+      "name": "Berlin",
+      "region": "Deutschland",
+      "timezone": "Europe/Berlin",
+      "sources": [
+        {
+          "name": "Berliner Philharmoniker",
+          "url": "https://www.berliner-philharmoniker.de/konzerte/kalender/"
+        }
+      ]
+    }
+  ],
   "concerts": [
     {
       "slug": "2026-12-05-ofcm-mesias",
@@ -29,7 +44,7 @@ are rejected, and any error rejects the whole request (nothing is written).
       "title": "OFCM: Handel, *El Mesías*",
       "url": "https://venue.example/event-page",
       "venue": "Sala Silvestre Revueltas, Ollin Yoliztli",
-      "city": "CDMX",
+      "city": "cdmx",
       "label": "Sinfónico-coral",
       "tone": "a",
       "tags": ["orchestral", "choral"],
@@ -53,6 +68,7 @@ are rejected, and any error rejects the whole request (nothing is written).
   "watch": [
     {
       "slug": "ofcm-mesias-venta",
+      "city": "cdmx",
       "kind": "soon",
       "tag": "Venta general\n28 nov 11:00",
       "title": "OFCM: *El Mesías*",
@@ -68,6 +84,20 @@ are rejected, and any error rejects the whole request (nothing is written).
 
 ### Field rules
 
+Cities:
+
+- `slug`: lowercase letters, digits and single hyphens. It is the city's address on the site
+  (`/berlin`) and what concerts refer to. `api`, `prefs` and `calendar` are reserved.
+- `name` and `timezone` are required for a new city. `timezone` is an IANA name such as
+  `America/Mexico_City`, `Europe/Berlin` or `America/New_York`. Dates and times of the city's
+  concerts are local to it, and "today" on its page follows it.
+- `region` (optional) is shown after the name, such as "Morelos, México".
+- `sources` (optional) is a list of `{ "name", "url" }` shown in the page footer. Sending it
+  replaces the whole list.
+- Existing cities: `cdmx` (Ciudad de México) and `cuernavaca`. `GET /api/cities` lists them all.
+
+Concerts and watch items:
+
 - `slug`: lowercase letters, digits and single hyphens, max 120 characters. It is the identity:
   the same slug updates a concert, a new slug inserts one. If omitted, it is derived from
   `date` and `title`.
@@ -76,13 +106,14 @@ are rejected, and any error rejects the whole request (nothing is written).
 - `time`: `HH:MM`, 24 h, Mexico City time. Use `time_note` (free text, such as "en curso")
   when there is no single time.
 - `title`: required for a new concert, together with `date`.
-- `city`: `"CDMX"` or `"Cuernavaca"` only.
+- `city`: the slug of an existing city, or of one created under `cities` in the same request.
+  Required for new concerts and watch items. Matched case-insensitively, so `"CDMX"` works.
 - `tone`: `"a"`, `"b"` or `"c"`, the colour of the label chip.
 - `tags`: lowercase hyphenated strings. The page filters use `piano`, `piano-concerto`,
   `orchestral`, `chamber`, `recital` and `opera`; `cervantino` adds a chip. Others are allowed.
 - `on_sale`: `on_sale`, `not_yet`, `low`, `sold_out` or `unknown`.
 - `emphasis`: `1` for a normal row, `0` for a minor one.
-- `featured_rank`: integer 1 to 99, or `null` for not featured. The page shows the top 5.
+- `featured_rank`: integer 1 to 99, or `null` for not featured. Each city page shows its top 5.
 - `url`, `ticket_url`: `http` or `https` only. The ticket link is shown separately when it
   differs from `url`.
 - Watch `kind`: `none` (listed, no sale yet), `soon`, `low` or `new`. `kind`, `tag` and `title`
@@ -97,6 +128,9 @@ are rejected, and any error rejects the whole request (nothing is written).
   a featured concert stays featured until its `featured_rank` is set to `null`; a watch item stays
   until `expires_on` passes or it is sent with `"active": false`.
 - **`hide` fails on an unknown slug**, and takes the whole request down with it.
+- **Each city has its own "last sweep".** A sweep covers the cities its concerts and watch items
+  belong to, plus any listed in `sweep.cities`. List every city you checked there, even one with
+  no changes, so its page does not show the stale warning.
 - **There is no read endpoint for watch items.** `GET /api/concerts` returns upcoming, visible
   concerts only, so every watch item needs an `expires_on`.
 
@@ -119,8 +153,10 @@ and Cuernavaca, ranked piano first. On each run, sweep the sources, build one
 JSON file, and POST it to the site.
 
 STEP 1: Read what the site already has
+GET <SITE_URL>/api/cities
 GET <SITE_URL>/api/concerts
-Keep the list of existing concerts and their slugs. You will reuse those slugs.
+Keep the list of cities (slug, name, timezone) and of existing concerts and
+their slugs. You will reuse those slugs.
 
 STEP 2: Sweep the sources
 Cover from today to about 90 days ahead (dates and times in Mexico City time):
@@ -150,7 +186,9 @@ Concerts
 - Always send: slug, date, title, venue, city, label, tone, tags, free, source.
   Send when known: end_date, time (HH:MM 24 h) or time_note, url, program,
   price, also, on_sale, on_sale_date, ticket_url, ticket_vendor.
-- city is exactly "CDMX" or "Cuernavaca".
+- city is the slug of the city the concert is in, from Step 1: "cdmx" for
+  Mexico City, "cuernavaca" for Cuernavaca. Dates and times are local to
+  that city.
 - label is a short Spanish category: Piano solo, Piano y orquesta, Sinfónico,
   Sinfónico-coral, Cámara, Recital, Ópera, Antigua, Contemporánea, Coral.
 - tone: "a" for piano and major orchestral or choral events, "b" for chamber,
@@ -169,14 +207,15 @@ Concerts
 - source: "palacio", "unam", "osn", "mineria", "ticketmaster", "boletia" or
   "other".
 
-Featured (up to 5)
-- Pick the up to five most worthwhile concerts in the next 30 days, piano
-  first. Give them featured_rank 1 to 5, featured_blurb (what it is) and
+Featured (up to 5, per city)
+- For each city, pick the up to five most worthwhile concerts in its next
+  30 days, piano first. Give them featured_rank 1 to 5, featured_blurb (what it is) and
   featured_why (why it leads, starting with "**Why it matters:**").
 - For every concert on the site that has a featured_rank and is not in your
   new top five, send its slug with "featured_rank": null.
 
 Watch (ticket alerts)
+- Each item belongs to one city: set "city" the same way as for concerts.
 - Add an item for: a sale opening soon (kind "soon"), low availability
   ("low"), listed but not yet on sale ("none"), or something notable that is
   new in this sweep ("new").
@@ -192,8 +231,14 @@ Hide
   instead.
 
 Sweep
-- "sweep": { "source": "claude-desktop", "notes": "<sources that failed or
-  were unreachable, anything uncertain>" }. Do not send created_at.
+- "sweep": { "source": "claude-desktop", "cities": [<slugs of every city
+  you swept>], "notes": "<sources that failed or were unreachable, anything
+  uncertain>" }. Do not send created_at.
+
+New cities
+- Only when asked to cover a city that is not in Step 1: add it under
+  "cities" with slug, name, region, timezone (IANA name, e.g. Europe/Berlin)
+  and its sources, in the same request as its first concerts.
 
 STEP 4: Post it
 POST <SITE_URL>/api/ingest

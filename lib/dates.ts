@@ -1,6 +1,8 @@
-// All "today" logic is in America/Mexico_City. Dates travel as "YYYY-MM-DD"
-// strings; arithmetic is done on UTC midnights so no local offset leaks in.
+// Dates travel as "YYYY-MM-DD" strings in the city's own time zone; arithmetic is
+// done on UTC midnights so no server offset leaks in. "Today" always depends on
+// a time zone, because a city's date can differ from the server's.
 
+/** Time zone of the original listings; used where no city is given. */
 export const TZ = "America/Mexico_City";
 
 export const WEEKDAYS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
@@ -11,14 +13,55 @@ export const MONTHS = [
 ];
 export const MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-/** Today's date in Mexico City as YYYY-MM-DD. */
-export function todayMx(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+/** Today's date in a time zone as YYYY-MM-DD. */
+export function todayIn(tz: string, now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
-/** Calendar date in Mexico City of an instant, as YYYY-MM-DD. */
-export function dateInMx(instant: Date): string {
-  return todayMx(instant);
+/** Today's date in Mexico City as YYYY-MM-DD. */
+export function todayMx(now: Date = new Date()): string {
+  return todayIn(TZ, now);
+}
+
+/** Calendar date of an instant in a time zone, as YYYY-MM-DD. */
+export function dateIn(tz: string, instant: Date): string {
+  return todayIn(tz, instant);
+}
+
+/** True when the runtime knows this IANA time zone name. */
+export function isValidTimeZone(tz: string): boolean {
+  if (!/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)*$/.test(tz)) return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Offset of a time zone from UTC at an instant, in milliseconds (east positive). */
+function offsetMs(tz: string, instant: Date): number {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit",
+    }).formatToParts(instant).map((x) => [x.type, x.value]),
+  );
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
+}
+
+/**
+ * The instant of a local wall-clock time ("YYYY-MM-DD", "HH:MM") in a time zone.
+ * A time skipped by a DST change resolves using the offset from before the change.
+ */
+export function zonedToUtc(date: string, time: string, tz: string): Date {
+  const [y, m, d] = parts(date);
+  const [hh, mm] = time.split(":").map(Number);
+  const wall = Date.UTC(y, m - 1, d, hh, mm);
+  let t = wall - offsetMs(tz, new Date(wall));
+  t = wall - offsetMs(tz, new Date(t));
+  return new Date(t);
 }
 
 function parts(d: string): [number, number, number] {
