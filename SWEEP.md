@@ -114,7 +114,8 @@ Concerts and watch items:
   Required for new concerts and watch items. Matched case-insensitively, so `"CDMX"` works.
 - `tone`: `"a"`, `"b"` or `"c"`, the colour of the label chip.
 - `tags`: lowercase hyphenated strings. The page filters use `piano`, `piano-concerto`,
-  `orchestral`, `chamber`, `recital` and `opera`; `cervantino` adds a chip. Others are allowed.
+  `orchestral`, `chamber`, `recital` and `opera`; `cervantino` adds a chip. Others are allowed,
+  such as `jazz`.
 - `on_sale`: `on_sale`, `not_yet`, `low`, `sold_out` or `unknown`.
 - `emphasis`: `1` for a normal row, `0` for a minor one.
 - `featured_rank`: integer 1 to 99, or `null` for not featured. Each city page shows its top 5.
@@ -171,7 +172,9 @@ which "source" value to use. Read the pages listed in the guide and in the
 city's "sources". If a city has no guide, read its sources and apply the
 rules below.
 Include classical music only: solo piano, piano concertos, orchestral, chamber,
-recitals, opera, choral, early and contemporary music. Skip everything else.
+recitals, opera, choral, early and contemporary music. Skip everything else,
+unless a city's guide widens it (for example jazz clubs, or festivals in nearby
+towns); the guide wins.
 Only include what you actually read on a source page in this run. Never invent
 or guess a date, time, price, URL or ticket status; leave the field out instead.
 
