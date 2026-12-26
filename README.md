@@ -65,7 +65,7 @@ You need a Postgres database you can reach.
 
 ```sh
 npm ci
-export DATABASE_URL=postgres://user:password@localhost:5432/cartelera
+export DATABASE_URL=postgres://user:password@localhost:5432/events
 export ADMIN_TOKEN=$(openssl rand -hex 32)
 npm run migrate     # applies migrations/*.sql
 npm run dev         # http://localhost:3000
