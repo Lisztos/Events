@@ -19,7 +19,7 @@ const UPCOMING = `NOT c.hidden AND COALESCE(c.end_date, c.date) >= ${CITY_TODAY}
 
 const FROM = "FROM concerts c JOIN cities ci ON ci.slug = c.city";
 
-const CITY_COLS = "slug, name, region, timezone, sources";
+const CITY_COLS = "slug, name, region, timezone, sources, guide";
 
 export async function getCity(slug: string): Promise<City | null> {
   const { rows } = await pool().query<City>(`SELECT ${CITY_COLS} FROM cities WHERE slug = $1`, [slug]);
@@ -35,7 +35,7 @@ export interface CitySummary extends City {
 /** Every city, with how many concerts it has in the next WINDOW_DAYS days. */
 export async function listCities(): Promise<CitySummary[]> {
   const { rows } = await pool().query<CitySummary>(
-    `SELECT ci.slug, ci.name, ci.region, ci.timezone, ci.sources,
+    `SELECT ci.slug, ci.name, ci.region, ci.timezone, ci.sources, ci.guide,
        count(c.slug) FILTER (WHERE c.date <= ${CITY_TODAY} + ${WINDOW_DAYS})::int AS upcoming,
        -- GREATEST skips NULLs, so the filter keeps cities without concerts at NULL.
        (min(GREATEST(c.date, ${CITY_TODAY})) FILTER (WHERE c.slug IS NOT NULL))::text AS next_date

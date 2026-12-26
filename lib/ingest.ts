@@ -69,6 +69,7 @@ const CITY_FIELDS: Record<string, Field> = {
   region: { kind: "text" },
   timezone: { kind: "timezone", required: true },
   sources: { kind: "sources", hasDefault: true },
+  guide: { kind: "text" },
 };
 
 const CONCERT_NEW_REQUIRED = ["date", "title", "city"];

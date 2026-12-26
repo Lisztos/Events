@@ -127,7 +127,8 @@ components/     page sections (concert row, featured, ticket watch)
 lib/            database, ingest validation, queries, dates and time zones, iCalendar,
                 inline markup, the default city cookie
 migrations/     SQL migrations, applied in filename order
-scripts/        migrate.mjs (migrations), push.sh (post a sweep)
+scripts/        migrate.mjs (migrations), push.sh (post a sweep), guides.mjs (guides to JSON)
+guides/         per-city sweep instructions, one <slug>.md per city
 sweeps/         sweep files that have been posted
 tests/          unit tests; fixtures/ holds sample ingest payloads
 SWEEP.md        sweep JSON format and the sweep prompt

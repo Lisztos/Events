@@ -94,6 +94,10 @@ Cities:
 - `region` (optional) is shown after the name, such as "Morelos, México".
 - `sources` (optional) is a list of `{ "name", "url" }` shown in the page footer. Sending it
   replaces the whole list.
+- `guide` (optional) is plain text, max 5,000 characters: the sweep instructions for the city
+  (which venues to read and what to look for). It is not shown on the page; the sweep reads it
+  from `GET /api/cities`. The guides live in `guides/<slug>.md`; after editing one, run
+  `node scripts/guides.mjs > /tmp/guides.json` and post that file.
 - Existing cities: `cdmx` (Ciudad de México), `cuernavaca` and `basel`. `GET /api/cities` lists them all.
 
 Concerts and watch items:
@@ -103,7 +107,7 @@ Concerts and watch items:
   `date` and `title`.
 - `date`, `end_date`, `on_sale_date`, `expires_on`: `YYYY-MM-DD`. `end_date` must not be
   before `date`.
-- `time`: `HH:MM`, 24 h, Mexico City time. Use `time_note` (free text, such as "en curso")
+- `time`: `HH:MM`, 24 h, local to the concert's city. Use `time_note` (free text, such as "en curso")
   when there is no single time.
 - `title`: required for a new concert, together with `date`.
 - `city`: the slug of an existing city, or of one created under `cities` in the same request.
@@ -148,38 +152,24 @@ Concerts and watch items:
 Replace `<SITE_URL>` and `<ADMIN_TOKEN>` before using it.
 
 ```text
-You maintain Events, a site listing classical concerts in Mexico City
-and Cuernavaca, ranked piano first. On each run, sweep the sources, build one
-JSON file, and POST it to the site.
+You maintain Events, a site listing classical concerts by city, ranked piano
+first. On each run, sweep every city, build one JSON file, and POST it to the
+site.
 
 STEP 1: Read what the site already has
 GET <SITE_URL>/api/cities
 GET <SITE_URL>/api/concerts
-Keep the list of cities (slug, name, timezone) and of existing concerts and
-their slugs. You will reuse those slugs.
+Keep the list of cities (slug, name, timezone, sources, guide) and of existing
+concerts and their slugs. You will reuse those slugs.
 
 STEP 2: Sweep the sources
 Cover from today to about 90 days ahead. Dates and times are always local to
 the concert's city.
-Mexico City (city "cdmx"):
-- Palacio de Bellas Artes: https://palacio.inba.gob.mx/cartelera
-- Música UNAM: https://musica.unam.mx/calendario
-- Orquesta Sinfónica Nacional: https://osn.inba.gob.mx/temporada/actual
-- Sinfónica de Minería: https://mineria.org.mx/
-- OFCM on Ticketmaster:
-  https://www.ticketmaster.com.mx/sala-silvestre-revueltas-boletos-mexico/venue/500903
-Cuernavaca (city "cuernavaca"):
-- Teopanzolco on Boletia:
-  https://boletia.com/billboards/centro-cultural-teopanzolco
-Basel (city "basel"):
-- Sinfonieorchester Basel: https://www.sinfonieorchesterbasel.ch/de/konzerte
-- Kammerorchester Basel: https://www.kammerorchesterbasel.ch/de/konzerte.html
-- Allgemeine Musikgesellschaft: https://www.konzerte-basel.ch/home
-- Stadtcasino Basel:
-  https://www.stadtcasino-basel.ch/de/programm/veranstaltungen/
-- Theater Basel (opera): https://www.theater-basel.ch/
-- Musik-Akademie Basel: https://www.musik-akademie.ch/de/veranstaltungen.html
-- Gare du Nord (contemporary): https://www.garedunord.ch/programm/
+Sweep every city from Step 1. For each one, follow its "guide": it says which
+venues to read, what to look for, how the sources list repeat dates, and
+which "source" value to use. Read the pages listed in the guide and in the
+city's "sources". If a city has no guide, read its sources and apply the
+rules below.
 Include classical music only: solo piano, piano concertos, orchestral, chamber,
 recitals, opera, choral, early and contemporary music. Skip everything else.
 Only include what you actually read on a source page in this run. Never invent
@@ -198,8 +188,8 @@ Concerts
 - Always send: slug, date, title, venue, city, label, tone, tags, free, source.
   Send when known: end_date, time (HH:MM 24 h) or time_note, url, program,
   price, also, on_sale, on_sale_date, ticket_url, ticket_vendor.
-- city is the slug of the city the concert is in, from Step 1: "cdmx",
-  "cuernavaca" or "basel". Dates and times are local to that city.
+- city is the slug of the city the concert is in, from Step 1. Dates and
+  times are local to that city.
 - label is a short Spanish category: Piano solo, Piano y orquesta, Sinfónico,
   Sinfónico-coral, Cámara, Recital, Ópera, Antigua, Contemporánea, Coral.
 - tone: "a" for piano and major orchestral or choral events, "b" for chamber,
@@ -214,9 +204,8 @@ Concerts
 - url is the venue or organiser page; ticket_url is the direct purchase page.
 - emphasis: 1 normally, 0 for minor listings.
 - program: one to three sentences in English: works, performers, conductor.
-  Basel sources are in German; translate into English.
-  Use *italics* for work titles.
-- source: "palacio", "unam", "osn", "mineria", "ticketmaster", "boletia" or
+  Translate from the source language. Use *italics* for work titles.
+- source: the value the city's guide gives for that source, otherwise
   "other".
 
 Featured (up to 5, per city)
@@ -249,8 +238,9 @@ Sweep
 
 New cities
 - Only when asked to cover a city that is not in Step 1: add it under
-  "cities" with slug, name, region, timezone (IANA name, e.g. Europe/Berlin)
-  and its sources, in the same request as its first concerts.
+  "cities" with slug, name, region, timezone (IANA name, e.g. Europe/Berlin),
+  its sources and a guide written the same way as the existing ones, in the
+  same request as its first concerts.
 
 STEP 4: Post it
 POST <SITE_URL>/api/ingest

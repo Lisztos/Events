@@ -46,6 +46,8 @@ export interface City {
   region: string | null;
   timezone: string;
   sources: CitySource[];
+  /** Sweep instructions: venues to read and what to look for. */
+  guide: string | null;
 }
 
 export interface WatchItem {
