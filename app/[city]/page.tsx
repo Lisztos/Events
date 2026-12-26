@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
+import { CitySwitcher } from "@/components/CitySwitcher.tsx";
 import { ConcertRow } from "@/components/ConcertRow.tsx";
 import { DefaultCityForm } from "@/components/DefaultCityForm.tsx";
 import { Featured } from "@/components/Featured.tsx";
@@ -40,7 +41,8 @@ export default async function CityPage({ params, searchParams }: { params: Param
   if (!city) notFound();
   const f = parseFilter((await searchParams).f);
   const today = todayIn(city.timezone);
-  const isDefault = (await cookies()).get(DEFAULT_CITY_COOKIE)?.value === city.slug;
+  const savedCity = (await cookies()).get(DEFAULT_CITY_COOKIE)?.value;
+  const isDefault = savedCity === city.slug;
 
   const [all, filtered, featured, watch, sweep, cities] = await Promise.all([
     upcomingConcerts({ city: city.slug }),
@@ -55,7 +57,6 @@ export default async function CityPage({ params, searchParams }: { params: Param
 
   const sweepDate = sweep ? dateIn(city.timezone, new Date(sweep.created_at)) : null;
   const stale = !sweepDate || daysBetween(sweepDate, today) > STALE_AFTER_DAYS;
-  const others = cities.filter((c) => c.slug !== city.slug);
   const base = `/${city.slug}`;
 
   return (
@@ -94,15 +95,11 @@ export default async function CityPage({ params, searchParams }: { params: Param
         <nav className="cities" aria-label="Cities">
           <span className="meta-k">City</span>
           <div className="cities-row">
-            <span className="pill is-active" aria-current="page">{city.name}</span>
-            {others.map((c) => (
-              <a key={c.slug} className="pill" href={`/${c.slug}`}>
-                {c.name}
-              </a>
-            ))}
-            <a className="cities-all" href="/?choose">
-              All cities
-            </a>
+            <CitySwitcher
+              current={city.slug}
+              defaultCity={savedCity}
+              cities={cities.map(({ slug, name, region, upcoming }) => ({ slug, name, region, upcoming }))}
+            />
           </div>
           <DefaultCityForm city={city.slug} isDefault={isDefault} back={base} />
         </nav>
