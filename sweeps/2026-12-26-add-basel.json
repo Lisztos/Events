@@ -1,0 +1,20 @@
+{
+  "cities": [
+    {
+      "slug": "basel",
+      "name": "Basel",
+      "region": "Schweiz",
+      "timezone": "Europe/Zurich",
+      "sources": [
+        { "name": "Sinfonieorchester Basel", "url": "https://www.sinfonieorchesterbasel.ch/de/konzerte" },
+        { "name": "Kammerorchester Basel", "url": "https://www.kammerorchesterbasel.ch/de/konzerte.html" },
+        { "name": "Allgemeine Musikgesellschaft", "url": "https://www.konzerte-basel.ch/home" },
+        { "name": "Stadtcasino Basel", "url": "https://www.stadtcasino-basel.ch/de/programm/veranstaltungen/" },
+        { "name": "Theater Basel", "url": "https://www.theater-basel.ch/" },
+        { "name": "Musik-Akademie Basel", "url": "https://www.musik-akademie.ch/de/veranstaltungen.html" },
+        { "name": "Gare du Nord", "url": "https://www.garedunord.ch/programm/" }
+      ]
+    }
+  ],
+  "sweep": { "source": "admin", "notes": "Added Basel as a city. No concerts swept yet." }
+}

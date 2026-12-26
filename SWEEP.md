@@ -94,7 +94,7 @@ Cities:
 - `region` (optional) is shown after the name, such as "Morelos, México".
 - `sources` (optional) is a list of `{ "name", "url" }` shown in the page footer. Sending it
   replaces the whole list.
-- Existing cities: `cdmx` (Ciudad de México) and `cuernavaca`. `GET /api/cities` lists them all.
+- Existing cities: `cdmx` (Ciudad de México), `cuernavaca` and `basel`. `GET /api/cities` lists them all.
 
 Concerts and watch items:
 
@@ -159,15 +159,27 @@ Keep the list of cities (slug, name, timezone) and of existing concerts and
 their slugs. You will reuse those slugs.
 
 STEP 2: Sweep the sources
-Cover from today to about 90 days ahead (dates and times in Mexico City time):
+Cover from today to about 90 days ahead. Dates and times are always local to
+the concert's city.
+Mexico City (city "cdmx"):
 - Palacio de Bellas Artes: https://palacio.inba.gob.mx/cartelera
 - Música UNAM: https://musica.unam.mx/calendario
 - Orquesta Sinfónica Nacional: https://osn.inba.gob.mx/temporada/actual
 - Sinfónica de Minería: https://mineria.org.mx/
 - OFCM on Ticketmaster:
   https://www.ticketmaster.com.mx/sala-silvestre-revueltas-boletos-mexico/venue/500903
-- Teopanzolco (Cuernavaca) on Boletia:
+Cuernavaca (city "cuernavaca"):
+- Teopanzolco on Boletia:
   https://boletia.com/billboards/centro-cultural-teopanzolco
+Basel (city "basel"):
+- Sinfonieorchester Basel: https://www.sinfonieorchesterbasel.ch/de/konzerte
+- Kammerorchester Basel: https://www.kammerorchesterbasel.ch/de/konzerte.html
+- Allgemeine Musikgesellschaft: https://www.konzerte-basel.ch/home
+- Stadtcasino Basel:
+  https://www.stadtcasino-basel.ch/de/programm/veranstaltungen/
+- Theater Basel (opera): https://www.theater-basel.ch/
+- Musik-Akademie Basel: https://www.musik-akademie.ch/de/veranstaltungen.html
+- Gare du Nord (contemporary): https://www.garedunord.ch/programm/
 Include classical music only: solo piano, piano concertos, orchestral, chamber,
 recitals, opera, choral, early and contemporary music. Skip everything else.
 Only include what you actually read on a source page in this run. Never invent
@@ -186,9 +198,8 @@ Concerts
 - Always send: slug, date, title, venue, city, label, tone, tags, free, source.
   Send when known: end_date, time (HH:MM 24 h) or time_note, url, program,
   price, also, on_sale, on_sale_date, ticket_url, ticket_vendor.
-- city is the slug of the city the concert is in, from Step 1: "cdmx" for
-  Mexico City, "cuernavaca" for Cuernavaca. Dates and times are local to
-  that city.
+- city is the slug of the city the concert is in, from Step 1: "cdmx",
+  "cuernavaca" or "basel". Dates and times are local to that city.
 - label is a short Spanish category: Piano solo, Piano y orquesta, Sinfónico,
   Sinfónico-coral, Cámara, Recital, Ópera, Antigua, Contemporánea, Coral.
 - tone: "a" for piano and major orchestral or choral events, "b" for chamber,
@@ -203,6 +214,7 @@ Concerts
 - url is the venue or organiser page; ticket_url is the direct purchase page.
 - emphasis: 1 normally, 0 for minor listings.
 - program: one to three sentences in English: works, performers, conductor.
+  Basel sources are in German; translate into English.
   Use *italics* for work titles.
 - source: "palacio", "unam", "osn", "mineria", "ticketmaster", "boletia" or
   "other".
