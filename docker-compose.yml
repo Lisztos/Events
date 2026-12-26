@@ -1,11 +1,11 @@
 # The app only. Postgres already runs in its own container; this service joins
 # that container's Docker network and reaches it by container name.
 # The project name is fixed so it does not depend on the folder's name.
-name: cartelera-clasica
+name: events
 services:
   web:
     build: .
-    image: cartelera-clasica:latest
+    image: events:latest
     container_name: events
     restart: unless-stopped
     environment:
