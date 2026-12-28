@@ -9,14 +9,10 @@ export function DateRail({ c }: { c: Concert }) {
   const time = hhmm(c.time) ?? c.time_note;
   return (
     <div className="rail">
-      <span className="rail-wd">{weekday(c.date)}</span>
-      {sameMonth ? (
-        <span className="rail-day rail-day--run">
-          {day(c.date)}–{day(run)}
-        </span>
-      ) : (
-        <span className="rail-day">{day(c.date)}</span>
-      )}
+      <span className="rail-day">
+        {weekday(c.date)} / {day(c.date)}
+        {sameMonth && `–${day(run)}`}
+      </span>
       {run && !sameMonth && <span className="rail-until">al {shortDate(run)}</span>}
       {time && <span className="rail-time">{time}</span>}
     </div>
@@ -25,9 +21,7 @@ export function DateRail({ c }: { c: Concert }) {
 
 export function Chips({ c }: { c: Concert }) {
   const chips = [];
-  if (c.label) chips.push(<span key="l" className={`chip chip--${c.tone}`}>{c.label}</span>);
   if (c.tags.includes("cervantino")) chips.push(<span key="ce" className="chip chip--c">Cervantino</span>);
-  if (c.free) chips.push(<span key="f" className="chip chip--free">Entrada libre</span>);
   if (c.on_sale === "not_yet") {
     chips.push(
       <span key="n" className="chip chip--b">
@@ -57,32 +51,51 @@ export function Availability({ c }: { c: Concert }) {
   return null;
 }
 
-export function ConcertRow({ c }: { c: Concert }) {
+// A <details> row, so it opens without JavaScript and in-page search can still find the text.
+export function ConcertRow({ c, open }: { c: Concert; open?: boolean }) {
   const showTicket = c.ticket_url && c.ticket_url !== c.url;
   return (
-    <li className={c.emphasis === 0 ? "row row--minor" : "row"}>
-      <DateRail c={c} />
-      <div className="row-body">
-        <Chips c={c} />
-        <h4 className="row-title">
-          <TitleLink c={c} className="row-link" />
-        </h4>
-        {c.program && (
-          <p className="row-program">
-            <Markup text={c.program} />
-          </p>
-        )}
-        <p className="row-meta">
-          {c.venue && <span>{c.venue}</span>}
-          {c.price && <strong className="price">{c.price}</strong>}
-          <Availability c={c} />
-          {showTicket && (
-            <Ext href={c.ticket_url!} className="ticket-link">
-              {c.ticket_vendor || "Boletos"} →
-            </Ext>
+    <li>
+      <details className={c.emphasis === 0 ? "row row--minor" : "row"} open={open}>
+        <summary className="row-head">
+          <DateRail c={c} />
+          <div className="row-main">
+            <h4 className="row-title">
+              <Markup text={c.title} />
+            </h4>
+            <p className="row-sub">
+              {c.venue && <span>{c.venue}</span>}
+              {c.label && <span>{c.label}</span>}
+              {c.free && <span className="row-free">Entrada libre</span>}
+              <Availability c={c} />
+            </p>
+          </div>
+          <span className="row-icon" aria-hidden="true" />
+        </summary>
+        <div className="row-body">
+          <Chips c={c} />
+          {c.program && (
+            <p className="row-program">
+              <Markup text={c.program} />
+            </p>
           )}
-        </p>
-      </div>
+          {c.price && <p className="price">{c.price}</p>}
+          {(c.url || showTicket) && (
+            <p className="row-actions">
+              {showTicket && (
+                <Ext href={c.ticket_url!} className="pill pill--solid">
+                  Boletos{c.ticket_vendor ? ` · ${c.ticket_vendor}` : ""}
+                </Ext>
+              )}
+              {c.url && (
+                <Ext href={c.url} className="pill">
+                  Event page
+                </Ext>
+              )}
+            </p>
+          )}
+        </div>
+      </details>
     </li>
   );
 }

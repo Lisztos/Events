@@ -4,7 +4,8 @@ import { Ext } from "./Ext.tsx";
 
 export function Watch({ items }: { items: WatchItem[] }) {
   return (
-    <section className="section" aria-labelledby="watch-h">
+    <section className="section wrap" aria-labelledby="watch-h">
+      <p className="eyebrow">Tickets</p>
       <h2 className="section-h" id="watch-h">
         Ticket watch
       </h2>

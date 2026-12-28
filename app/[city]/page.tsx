@@ -5,6 +5,7 @@ import { CitySwitcher } from "@/components/CitySwitcher.tsx";
 import { ConcertRow } from "@/components/ConcertRow.tsx";
 import { DefaultCityForm } from "@/components/DefaultCityForm.tsx";
 import { Featured } from "@/components/Featured.tsx";
+import { SiteBar, SiteFooter } from "@/components/SiteChrome.tsx";
 import { Watch } from "@/components/Watch.tsx";
 import { dateIn, daysBetween, longDate, monthHeading, monthKey, shortDate, todayIn } from "@/lib/dates.ts";
 import { FILTERS, parseFilter } from "@/lib/filters.ts";
@@ -60,102 +61,113 @@ export default async function CityPage({ params, searchParams }: { params: Param
   const base = `/${city.slug}`;
 
   return (
-    <main className="wrap">
-      <header className="masthead">
-        <p className="eyebrow">
-          Digest · {city.name}
-          {city.region ? `, ${city.region}` : ""}
-        </p>
-        <h1 className="title">Events</h1>
-        <p className="lede">
-          Classical concerts in {city.name} for the next month, ranked piano first: solo piano and concertos,
-          then orchestras, chamber music, recitals and opera. Every listing links to the venue and, where there
-          is one, straight to the ticket page, with the sale status as of the last sweep.
-        </p>
-        <ul className="meta">
-          <li>
-            <span className="meta-k">Today</span> {longDate(today)}
-          </li>
-          <li>
-            <span className="meta-k">Window</span> {shortDate(today)} – {shortDate(totals.edge)}
-          </li>
-          <li>
-            <span className="meta-k">Concerts</span> {totals.inWindow.length} in the next {WINDOW_DAYS} days
-          </li>
-          <li>
-            <span className="meta-k">Last sweep</span>{" "}
-            {sweepDate ? shortDate(sweepDate) + " " + sweepDate.slice(0, 4) : "never"}
-          </li>
-          <li>
-            <a className="meta-link" href={`/calendar.ics?city=${city.slug}`}>
-              Subscribe (.ics)
-            </a>
-          </li>
-        </ul>
-        <nav className="cities" aria-label="Cities">
-          <span className="meta-k">City</span>
-          <div className="cities-row">
-            <CitySwitcher
-              current={city.slug}
-              defaultCity={savedCity}
-              cities={cities.map(({ slug, name, region, upcoming }) => ({ slug, name, region, upcoming }))}
-            />
+    <>
+      <SiteBar
+        links={[
+          ...(watch.length > 0 ? [{ href: "#watch-h", label: "Tickets" }] : []),
+          ...(featured.length > 0 ? [{ href: "#featured-h", label: "Featured" }] : []),
+          { href: "#todo", label: "Concerts" },
+          { href: "/?choose", label: "Cities" },
+        ]}
+      />
+      <main>
+        <header className="hero dark">
+          <div className="wrap">
+            <p className="eyebrow">Classical concerts{city.region ? ` · ${city.region}` : ""}</p>
+            <h1 className="title">{city.name}</h1>
+            <p className="lede">
+              Classical concerts in {city.name} for the next month, ranked piano first: solo piano and concertos,
+              then orchestras, chamber music, recitals and opera. Every listing links to the venue and, where there
+              is one, straight to the ticket page, with the sale status as of the last sweep.
+            </p>
+            <ul className="meta">
+              <li>
+                <span className="meta-k">Today</span> {longDate(today)}
+              </li>
+              <li>
+                <span className="meta-k">Window</span> {shortDate(today)} – {shortDate(totals.edge)}
+              </li>
+              <li>
+                <span className="meta-k">Concerts</span> {totals.inWindow.length} in the next {WINDOW_DAYS} days
+              </li>
+              <li>
+                <span className="meta-k">Last sweep</span>{" "}
+                {sweepDate ? shortDate(sweepDate) + " " + sweepDate.slice(0, 4) : "never"}
+              </li>
+              <li>
+                <a className="meta-link" href={`/calendar.ics?city=${city.slug}`}>
+                  Subscribe (.ics)
+                </a>
+              </li>
+            </ul>
+            <nav className="cities" aria-label="Cities">
+              <span className="meta-k">City</span>
+              <div className="cities-row">
+                <CitySwitcher
+                  current={city.slug}
+                  defaultCity={savedCity}
+                  cities={cities.map(({ slug, name, region, upcoming }) => ({ slug, name, region, upcoming }))}
+                />
+              </div>
+              <DefaultCityForm city={city.slug} isDefault={isDefault} back={base} />
+            </nav>
+            {stale && (
+              <p className="stale" role="status">
+                <strong>Heads up:</strong>{" "}
+                {sweepDate
+                  ? `the last sweep for ${city.name} was ${daysBetween(sweepDate, today)} days ago.`
+                  : `${city.name} has never been swept.`}{" "}
+                Dates and ticket status may have changed. Check the venue before you buy or travel.
+              </p>
+            )}
           </div>
-          <DefaultCityForm city={city.slug} isDefault={isDefault} back={base} />
-        </nav>
-        {stale && (
-          <p className="stale" role="status">
-            <strong>Heads up:</strong>{" "}
-            {sweepDate
-              ? `the last sweep for ${city.name} was ${daysBetween(sweepDate, today)} days ago.`
-              : `${city.name} has never been swept.`}{" "}
-            Dates and ticket status may have changed. Check the venue before you buy or travel.
-          </p>
-        )}
-      </header>
+        </header>
 
-      {watch.length > 0 && <Watch items={watch} />}
-      {featured.length > 0 && <Featured concerts={featured} />}
+        {watch.length > 0 && <Watch items={watch} />}
+        {featured.length > 0 && <Featured concerts={featured} />}
 
-      <section className="section" id="todo" aria-labelledby="todo-h">
-        <h2 className="section-h" id="todo-h">
-          Everything, in order
-        </h2>
-        <nav className="filters" aria-label="Filtrar conciertos">
-          {FILTERS.map((x) => (
-            <a
-              key={x.key}
-              href={x.key ? `${base}?f=${x.key}#todo` : `${base}#todo`}
-              className={x.key === f ? "pill is-active" : "pill"}
-              aria-current={x.key === f ? "page" : undefined}
-            >
-              {x.label}
-            </a>
-          ))}
-        </nav>
-        {inWindow.length === 0 ? (
-          <p className="empty">
-            Nothing in the next {WINDOW_DAYS} days{f ? " for this filter" : ""}. Try another filter or check back
-            after the next sweep.
-          </p>
-        ) : (
-          <Months concerts={inWindow} today={today} />
-        )}
-      </section>
-
-      {later.length > 0 && (
-        <section className="section" aria-labelledby="later-h">
-          <h2 className="section-h" id="later-h">
-            Further out
+        <section className="section wrap" id="todo" aria-labelledby="todo-h">
+          <p className="eyebrow">Concerts</p>
+          <h2 className="section-h" id="todo-h">
+            Everything, in order
           </h2>
-          <p className="section-sub">
-            Beyond the next {WINDOW_DAYS} days. Tickets for these are usually already on sale.
-          </p>
-          <Months concerts={later} today={today} />
+          <nav className="filters" aria-label="Filtrar conciertos">
+            {FILTERS.map((x) => (
+              <a
+                key={x.key}
+                href={x.key ? `${base}?f=${x.key}#todo` : `${base}#todo`}
+                className={x.key === f ? "pill is-active" : "pill"}
+                aria-current={x.key === f ? "page" : undefined}
+              >
+                {x.label}
+              </a>
+            ))}
+          </nav>
+          {inWindow.length === 0 ? (
+            <p className="empty">
+              Nothing in the next {WINDOW_DAYS} days{f ? " for this filter" : ""}. Try another filter or check back
+              after the next sweep.
+            </p>
+          ) : (
+            <Months concerts={inWindow} today={today} openFirst />
+          )}
         </section>
-      )}
 
-      <footer className="footer">
+        {later.length > 0 && (
+          <section className="section wrap" aria-labelledby="later-h">
+            <p className="eyebrow">Later</p>
+            <h2 className="section-h" id="later-h">
+              Further out
+            </h2>
+            <p className="section-sub">
+              Beyond the next {WINDOW_DAYS} days. Tickets for these are usually already on sale.
+            </p>
+            <Months concerts={later} today={today} />
+          </section>
+        )}
+
+      </main>
+      <SiteFooter>
         {city.sources.length > 0 && (
           <p>
             Sources:{" "}
@@ -174,12 +186,12 @@ export default async function CityPage({ params, searchParams }: { params: Param
           <a href={`/calendar.ics?city=${city.slug}`}>Calendar feed</a> ·{" "}
           <a href={`/api/concerts?city=${city.slug}`}>JSON</a>
         </p>
-      </footer>
-    </main>
+      </SiteFooter>
+    </>
   );
 }
 
-function Months({ concerts, today }: { concerts: Concert[]; today: string }) {
+function Months({ concerts, today, openFirst }: { concerts: Concert[]; today: string; openFirst?: boolean }) {
   const groups = new Map<string, Concert[]>();
   for (const c of concerts) {
     // A run that started before today is filed under the current month.
@@ -194,7 +206,7 @@ function Months({ concerts, today }: { concerts: Concert[]; today: string }) {
           <h3 className="month-h">{monthHeading(key)}</h3>
           <ol className="rows">
             {list.map((c) => (
-              <ConcertRow key={c.slug} c={c} />
+              <ConcertRow key={c.slug} c={c} open={openFirst && c === concerts[0]} />
             ))}
           </ol>
         </div>
