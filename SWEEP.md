@@ -94,7 +94,7 @@ Cities:
 - `region` (optional) is shown after the name, such as "Morelos, México".
 - `sources` (optional) is a list of `{ "name", "url" }` shown in the page footer. Sending it
   replaces the whole list.
-- `guide` (optional) is plain text, max 5,000 characters: the sweep instructions for the city
+- `guide` (optional) is plain text, max 20,000 characters: the sweep instructions for the city
   (which venues to read and what to look for). It is not shown on the page; the sweep reads it
   from `GET /api/cities`. The guides live in `guides/<slug>.md`; after editing one, run
   `node scripts/guides.mjs > /tmp/guides.json` and post that file.

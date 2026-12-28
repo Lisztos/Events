@@ -1,7 +1,7 @@
-Basel covers the city itself plus piano festivals within about two hours by car or train.
-Sources are in German; write title, program and the featured texts in English, keeping work
-titles in *italics*. Keep the label in Spanish as for every city. The season runs September
-to June; July and August are quiet.
+Basel covers the city itself plus classical festivals within about two hours by car or
+train. Sources are in German or French; write title, program and the featured texts in
+English, keeping work titles in *italics*. Keep the label in Spanish as for every city. The
+Basel season runs September to June; in summer the festivals carry the listings.
 
 In Basel, include:
 1. Piano first: recitals ("Klavierabend", "Rezital") and piano concertos.
@@ -36,18 +36,39 @@ Basel sources (source "other" unless stated):
 - Musik-Akademie Basel, https://www.musik-akademie.ch/de/veranstaltungen.html
 - Musikschule Basel, https://www.musikschule-basel.ch/de/veranstaltungen.html
 
-Piano festivals within two hours (Zürich, Luzern, Bern, Solothurn, Aarau, Freiburg im
+Basel festivals (every concert, one entry each; tag "festival" as well):
+- Interfinity, late February to early March, https://www.interfinity.ch/: early,
+  contemporary and vocal music across the city.
+- Mizmorim Chamber Music Festival, late January, https://mizmorim.com/
+- offbeat Jazzfestival Basel, late May to early July, https://www.offbeat-concert.ch/:
+  jazz rules above apply; venues in Riehen count as Basel.
+
+Festivals within two hours (Zürich, Luzern, Bern, Solothurn, Aarau, Murten, Freiburg im
 Breisgau, Baden-Baden, Colmar, Mulhouse, Strasbourg and similar):
-- Include piano festivals only: every concert of the festival, one entry each. No ordinary
-  season concerts from those cities.
+- Include every concert of classical and piano festivals in that radius, one entry each,
+  tag "festival" as well. Piano concerts still rank first. No ordinary season concerts from
+  those towns, only festivals.
 - Put the town in "venue", for example "KKL Luzern, Luzern"; city stays "basel".
-- Known: Le Piano Symphonique, Luzern, every January, https://lepianosymphonique.ch/ (also
-  https://sinfonieorchester.ch/en/le-piano-symphonique-2027/); Piano Trio Fest, Bern,
-  February to March, https://www.pianotriofest.ch/; Lucerne Festival,
-  https://www.lucernefestival.ch/ (only its piano series or piano festival, when one runs).
-- Search on each run for other piano festivals in that radius ("Klavierfestival",
-  "Klaviertage", "piano festival", "festival de piano") and add those you can read on the
-  festival's own site. Name what you found or ruled out in sweep.notes.
+- Known festivals:
+  - Le Piano Symphonique, Luzern, January, https://lepianosymphonique.ch/ (programme also at
+    https://sinfonieorchester.ch/en/le-piano-symphonique-2027/)
+  - Lucerne Festival, Luzern, spring and summer (mid-August to September),
+    https://www.lucernefestival.ch/en/
+  - Piano Trio Fest, Bern, February to March, https://www.pianotriofest.ch/
+  - Murten Classics, Murten, August, https://murtenclassics.ch/
+  - Solothurn: Barocktage (August), https://www.barocktage.ch/; Mozart-Festival Solothurn
+    (late August) and Classionata (June), both on
+    https://www.solothurn-city.ch/en/discover-solothurn/events/Mozart-Festival-Solothurn
+    and the city's event calendar.
+  - Osterfestspiele Baden-Baden, Festspielhaus, around Easter, https://www.festspielhaus.de/
+    (the Festspielhaus's other festival weeks count too, its single concerts do not).
+  - Festival International de Colmar, July, https://www.festival-colmar.com/
+- Search on each run for other classical festivals in that radius ("Musikfestival",
+  "Festspiele", "Klavierfestival", "Festwochen", "festival de musique", "piano festival") and
+  add those you can read on the festival's own site. Name what you found or ruled out in
+  sweep.notes.
+- Festival programmes are often published months ahead: include everything announced within
+  the sweep window, and mark on_sale from the festival's ticket page.
 
 Notes:
 - Prices in Swiss francs ("CHF 25-95") or euros across the border ("EUR 20-60"); full range

@@ -10,9 +10,9 @@ const cities = readdirSync(dir)
   .sort()
   .map((f) => ({ slug: f.slice(0, -3), guide: readFileSync(join(dir, f), "utf8").trim() }));
 
-const tooLong = cities.filter((c) => c.guide.length > 5000);
+const tooLong = cities.filter((c) => c.guide.length > 20000);
 if (tooLong.length) {
-  console.error(`over 5000 characters: ${tooLong.map((c) => c.slug).join(", ")}`);
+  console.error(`over 20000 characters: ${tooLong.map((c) => c.slug).join(", ")}`);
   process.exit(1);
 }
 

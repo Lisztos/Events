@@ -7,7 +7,7 @@ import { isValidDate, isValidTimeZone, todayMx } from "./dates.ts";
 // column default for NOT NULL columns). Any error rolls back the lot.
 
 type Kind =
-  | "text" | "date" | "time" | "url" | "bool" | "tags" | "slug"
+  | "text" | "longtext" | "date" | "time" | "url" | "bool" | "tags" | "slug"
   | "city" | "cities" | "timezone" | "sources"
   | { enum: readonly string[] } | { int: [number, number] };
 
@@ -69,7 +69,7 @@ const CITY_FIELDS: Record<string, Field> = {
   region: { kind: "text" },
   timezone: { kind: "timezone", required: true },
   sources: { kind: "sources", hasDefault: true },
-  guide: { kind: "text" },
+  guide: { kind: "longtext" },
 };
 
 const CONCERT_NEW_REQUIRED = ["date", "title", "city"];
@@ -79,6 +79,8 @@ const CITY_NEW_REQUIRED = ["name", "timezone"];
 const RESERVED_CITY_SLUGS = new Set(["api", "prefs", "calendar"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 5000;
+/** City guides are longer: a city can have dozens of sources. */
+const MAX_LONGTEXT = 20000;
 const MAX_ITEMS = 2000;
 
 export interface IngestError {
@@ -123,6 +125,9 @@ function checkValue(kind: Kind, v: unknown): string | null {
     case "text":
       if (typeof v !== "string") return "must be a string";
       return v.length > MAX_TEXT ? `must be at most ${MAX_TEXT} characters` : null;
+    case "longtext":
+      if (typeof v !== "string") return "must be a string";
+      return v.length > MAX_LONGTEXT ? `must be at most ${MAX_LONGTEXT} characters` : null;
     case "slug":
       return typeof v === "string" && SLUG_RE.test(v) && v.length <= 120
         ? null
