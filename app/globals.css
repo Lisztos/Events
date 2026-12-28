@@ -67,7 +67,7 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a, .pill, .btn {
+  a, .pill, .btn, .city-card {
     transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
   }
 }
@@ -322,44 +322,107 @@ a:hover {
 /* City picker */
 .city-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 0 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: 20px;
+  margin-top: 24px;
 }
 
 .city-card {
-  padding: 22px 0;
-  border-bottom: 1px solid var(--hairline);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
 }
 
-.city-link {
-  display: block;
-  text-decoration: none;
+.city-card:hover {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+
+.city-card.is-default {
+  border-color: var(--accent);
 }
 
 .city-name {
-  display: block;
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-size: 1.6rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.015em;
 }
 
-.city-link:hover .city-name {
+.city-link {
+  text-decoration: none;
+}
+
+.city-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.city-link:focus-visible {
+  outline: none;
+}
+
+.city-link:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.city-card:hover .city-link {
   color: var(--accent);
 }
 
 .city-region {
-  display: block;
   margin-top: 4px;
   color: var(--muted);
   font-size: 15px;
 }
 
-.city-stats {
-  margin-top: 10px;
-  font-size: 15.5px;
+.city-count {
+  margin-top: 18px;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+}
+
+.city-count strong {
+  color: var(--ink);
+}
+
+.city-count--none {
+  color: var(--muted);
+}
+
+.city-next {
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pinned to the bottom so the actions line up across a row of cards. */
+.city-foot {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.city-go {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Above the card link, so it stays clickable on its own. */
+.city-foot .default-city {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin-top: 6px;
+}
+
+.city-foot .linkish {
+  padding: 6px 0;
 }
 
 /* Sections */

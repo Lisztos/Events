@@ -115,6 +115,12 @@ export function shortDate(d: string): string {
   return `${dd} ${MONTHS_SHORT[m - 1]}`;
 }
 
+/** "Thu 22 Oct", for the English text of the city picker. */
+export function cardDate(d: string): string {
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { ...o, timeZone: "UTC" }).format(utc(d));
+  return `${f({ weekday: "short" })} ${day(d)} ${f({ month: "short" })}`;
+}
+
 /** "jueves 22 de octubre de 2026" */
 export function longDate(d: string): string {
   const [y, m, dd] = parts(d);
