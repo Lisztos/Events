@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SITE_NAME } from "@/lib/site.ts";
 
 export interface NavLink {
   href: string;
@@ -11,7 +12,7 @@ export function SiteBar({ links }: { links: NavLink[] }) {
     <div className="bar dark">
       <div className="wrap bar-in">
         <a className="brand" href="/?choose">
-          Events
+          {SITE_NAME}
         </a>
         <nav className="bar-nav" aria-label="Main">
           {links.map((l) => (
@@ -32,7 +33,7 @@ export function SiteFooter({ children }: { children: ReactNode }) {
       <div className="wrap">
         <div className="footer-text">{children}</div>
         <p className="wordmark" aria-hidden="true">
-          Events
+          {SITE_NAME}
         </p>
       </div>
     </footer>

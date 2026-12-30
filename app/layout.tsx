@@ -1,25 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_NAME } from "@/lib/site.ts";
 import "./globals.css";
 
 const siteUrl = process.env.SITE_URL;
 const description =
-  "Conciertos de música clásica por ciudad, con el piano primero: " +
-  "fechas, programas, precios y estado de la venta de boletos.";
+  "Eventos seleccionados por ciudad: jazz, teatro, música clásica, festivales y más, " +
+  "con fechas, programas, precios y estado de la venta de boletos.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: "Events",
+  title: SITE_NAME,
   description,
   alternates: { types: { "text/calendar": "/calendar.ics" } },
   openGraph: {
-    title: "Events",
+    title: SITE_NAME,
     description,
     type: "website",
     locale: "es_MX",
-    siteName: "Events",
+    siteName: SITE_NAME,
     url: "/",
   },
-  twitter: { card: "summary", title: "Events", description },
+  twitter: { card: "summary", title: SITE_NAME, description },
 };
 
 export const viewport: Viewport = {

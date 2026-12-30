@@ -1,9 +1,10 @@
-# Events
+# Adrian’s List
 
-A digest of classical concerts by city, ranked piano first: solo piano and concertos, then
-orchestras, chamber music, recitals and opera. Every listing links to the venue and, where there
-is one, straight to the ticket page. It started with Mexico City and Cuernavaca; a sweep can add
-any city, in any time zone.
+A digest of handpicked events by city: jazz, theater, classical music, festivals and anything else
+worth going out for. Every listing links to the venue and, where there is one, straight to the ticket
+page. It started with Mexico City and Cuernavaca; a sweep can add any city, in any time zone.
+
+The database and API call every event a "concert", whatever its kind.
 
 The site does not scrape anything itself. A scheduled sweep reads the venue calendars, builds a JSON
 file and posts it to the site. The site validates it, stores it in Postgres and serves it as a web
@@ -25,10 +26,13 @@ sweep (scheduled)  ──POST /api/ingest──▶  Next.js app  ──▶  Post
 - **Cities** (`cities` table): each has a slug, a name, an optional region, an IANA time zone and a
   list of source links. Sweeps create and update them through the same ingest endpoint.
 - **City page** (`app/[city]/page.tsx`): the next 30 days by month, a "Further out" section, up to
-  five featured concerts, ticket alerts, filters (piano, orchestra, chamber, opera, free entry) and
-  a city switcher. It warns when that city's last sweep is more than 10 days old.
+  five featured events, ticket alerts, filters by kind (jazz, theater, classical and more; only
+  those with results are shown) and a city switcher. It warns when that city's last sweep is more
+  than 10 days old.
 - **City picker** (`app/page.tsx`): `/` lists the cities. A visitor can make one their default;
   it is kept in a cookie and `/` then opens it directly. `/?choose` always shows the picker.
+  Each city is a square with its name over a photo from `public/cities/`. Add the photo and its
+  credit to `lib/city-photos.ts`; a city without one gets a plain dark square.
 - **Dates**: concert dates and times are local to their city, and "today" is computed in each
   city's time zone (`lib/dates.ts`). The calendar feed writes times in UTC, so one feed can mix
   cities. Past concerts stay in the database and drop off the pages automatically.

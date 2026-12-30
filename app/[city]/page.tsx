@@ -8,11 +8,12 @@ import { Featured } from "@/components/Featured.tsx";
 import { SiteBar, SiteFooter } from "@/components/SiteChrome.tsx";
 import { Watch } from "@/components/Watch.tsx";
 import { dateIn, daysBetween, longDate, monthHeading, monthKey, shortDate, todayIn } from "@/lib/dates.ts";
-import { FILTERS, parseFilter } from "@/lib/filters.ts";
+import { FILTERS, matchesFilter, parseFilter } from "@/lib/filters.ts";
 import { DEFAULT_CITY_COOKIE } from "@/lib/prefs.ts";
 import {
   activeWatchItems, featuredConcerts, getCity, lastSweep, listCities, splitWindow, upcomingConcerts, WINDOW_DAYS,
 } from "@/lib/queries.ts";
+import { SITE_NAME } from "@/lib/site.ts";
 import type { Concert } from "@/lib/types.ts";
 
 export const dynamic = "force-dynamic";
@@ -26,14 +27,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const city = await getCity((await params).city);
   if (!city) return {};
   const description =
-    `Conciertos de música clásica en ${city.name}, con el piano primero: ` +
-    "fechas, programas, precios y estado de la venta de boletos.";
+    `Eventos seleccionados en ${city.name}: jazz, teatro, música clásica, festivales y más, ` +
+    "con fechas, programas, precios y estado de la venta de boletos.";
   return {
-    title: `Events · ${city.name}`,
+    title: `${SITE_NAME} · ${city.name}`,
     description,
     alternates: { types: { "text/calendar": `/calendar.ics?city=${city.slug}` } },
-    openGraph: { title: `Events · ${city.name}`, description, url: `/${city.slug}` },
-    twitter: { title: `Events · ${city.name}`, description },
+    openGraph: { title: `${SITE_NAME} · ${city.name}`, description, url: `/${city.slug}` },
+    twitter: { title: `${SITE_NAME} · ${city.name}`, description },
   };
 }
 
@@ -59,6 +60,8 @@ export default async function CityPage({ params, searchParams }: { params: Param
   const sweepDate = sweep ? dateIn(city.timezone, new Date(sweep.created_at)) : null;
   const stale = !sweepDate || daysBetween(sweepDate, today) > STALE_AFTER_DAYS;
   const base = `/${city.slug}`;
+  // Only offer filters that find something, plus the one in use.
+  const filters = FILTERS.filter((x) => x.key === f || (!x.hidden && all.some((c) => matchesFilter(x, c))));
 
   return (
     <>
@@ -66,19 +69,19 @@ export default async function CityPage({ params, searchParams }: { params: Param
         links={[
           ...(watch.length > 0 ? [{ href: "#watch-h", label: "Tickets" }] : []),
           ...(featured.length > 0 ? [{ href: "#featured-h", label: "Featured" }] : []),
-          { href: "#todo", label: "Concerts" },
+          { href: "#todo", label: "Events" },
           { href: "/?choose", label: "Cities" },
         ]}
       />
       <main>
         <header className="hero dark">
           <div className="wrap">
-            <p className="eyebrow">Classical concerts{city.region ? ` · ${city.region}` : ""}</p>
+            <p className="eyebrow">Handpicked events{city.region ? ` · ${city.region}` : ""}</p>
             <h1 className="title">{city.name}</h1>
             <p className="lede">
-              Classical concerts in {city.name} for the next month, ranked piano first: solo piano and concertos,
-              then orchestras, chamber music, recitals and opera. Every listing links to the venue and, where there
-              is one, straight to the ticket page, with the sale status as of the last sweep.
+              Events I would love to go to in {city.name}: jazz, theater, classical music, festivals and more. Every
+              listing links to the venue and, where there is one, straight to the ticket page, with the sale status
+              as of the last sweep.
             </p>
             <ul className="meta">
               <li>
@@ -88,7 +91,7 @@ export default async function CityPage({ params, searchParams }: { params: Param
                 <span className="meta-k">Window</span> {shortDate(today)} – {shortDate(totals.edge)}
               </li>
               <li>
-                <span className="meta-k">Concerts</span> {totals.inWindow.length} in the next {WINDOW_DAYS} days
+                <span className="meta-k">Events</span> {totals.inWindow.length} in the next {WINDOW_DAYS} days
               </li>
               <li>
                 <span className="meta-k">Last sweep</span>{" "}
@@ -127,12 +130,12 @@ export default async function CityPage({ params, searchParams }: { params: Param
         {featured.length > 0 && <Featured concerts={featured} />}
 
         <section className="section wrap" id="todo" aria-labelledby="todo-h">
-          <p className="eyebrow">Concerts</p>
+          <p className="eyebrow">Events</p>
           <h2 className="section-h" id="todo-h">
             Everything, in order
           </h2>
-          <nav className="filters" aria-label="Filtrar conciertos">
-            {FILTERS.map((x) => (
+          <nav className="filters" aria-label="Filtrar eventos">
+            {filters.map((x) => (
               <a
                 key={x.key}
                 href={x.key ? `${base}?f=${x.key}#todo` : `${base}#todo`}

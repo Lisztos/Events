@@ -69,7 +69,8 @@ a {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  a, .pill, .btn, .city-card, .row-head {
+  .city-photo { transition: transform 500ms ease; }
+  a, .pill, .btn, .row-head {
     transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
   }
 }
@@ -114,6 +115,7 @@ a {
 
 .brand {
   font-size: 22px;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -392,19 +394,38 @@ a {
   margin-top: 32px;
 }
 
+/* A square with the city's photo behind its name; plain dark without a photo. */
 .city-card {
   position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
+  aspect-ratio: 1;
   padding: 24px;
-  border: 1px solid var(--hairline);
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.city-card:hover { background: var(--wash); }
+.city-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-.city-card.is-default { border-color: var(--ink); }
+.city-card:hover .city-photo { transform: scale(1.04); }
 
-.city-name { font-size: 2rem; }
+/* Darkens the photo behind the name, so it reads on any picture. */
+.city-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.1));
+}
+
+.city-name { font-size: clamp(3rem, 5vw, 4rem); }
 
 .city-link { text-decoration: none; }
 
@@ -416,32 +437,11 @@ a {
 
 .city-link:focus-visible { outline: none; }
 
+/* Inside the edge, because the card clips what falls outside it. */
 .city-link:focus-visible::after {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline: 3px solid var(--ink);
+  outline-offset: -8px;
 }
-
-.city-region, .city-next, .city-count--none { color: var(--muted); }
-
-.city-region { margin-top: 4px; }
-
-.city-count { margin-top: 24px; }
-
-/* Pinned to the bottom so the actions line up across a row of cards. */
-.city-foot {
-  margin-top: auto;
-  padding-top: 28px;
-}
-
-/* Above the card link, so it stays clickable on its own. */
-.city-foot .default-city {
-  position: relative;
-  z-index: 1;
-  width: fit-content;
-  margin-top: 6px;
-}
-
-.city-foot .linkish { padding: 6px 0; }
 
 /* Ticket watch */
 .watch { margin-top: 32px; }
@@ -672,13 +672,16 @@ a {
 
 .wordmark {
   margin-top: 40px;
-  font-size: clamp(7rem, 30vw, 24rem);
+  font-size: clamp(3rem, 16.5vw, 14rem);
+  white-space: nowrap;
   line-height: 1.1;
   color: var(--ink);
 }
 
 @media (max-width: 640px) {
   .bar-nav { gap: 4px 16px; font-size: 11px; }
+  /* Both sections are right below the hero, so a narrow bar can skip them. */
+  .bar-nav [href="#watch-h"], .bar-nav [href="#featured-h"] { display: none; }
   .watch-row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 24px 0; }
   .row-head {
     grid-template-columns: minmax(0, 1fr) 16px;
