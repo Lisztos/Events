@@ -1,9 +1,10 @@
-# Events
+# Adrian’s List
 
-A digest of classical concerts by city, ranked piano first: solo piano and concertos, then
-orchestras, chamber music, recitals and opera. Every listing links to the venue and, where there
-is one, straight to the ticket page. It started with Mexico City and Cuernavaca; a sweep can add
-any city, in any time zone.
+A digest of handpicked events by city: jazz, theater, classical music, festivals and anything else
+worth going out for. Every listing links to the venue and, where there is one, straight to the ticket
+page. It started with Mexico City and Cuernavaca; a sweep can add any city, in any time zone.
+
+The database and API call every event a "concert", whatever its kind.
 
 The site does not scrape anything itself. A scheduled sweep reads the venue calendars, builds a JSON
 file and posts it to the site. The site validates it, stores it in Postgres and serves it as a web
@@ -24,11 +25,14 @@ sweep (scheduled)  ──POST /api/ingest──▶  Next.js app  ──▶  Post
   stored value and `null` clears them.
 - **Cities** (`cities` table): each has a slug, a name, an optional region, an IANA time zone and a
   list of source links. Sweeps create and update them through the same ingest endpoint.
-- **City page** (`app/[city]/page.tsx`): the next 30 days by month, a "Further out" section, up to
-  five featured concerts, ticket alerts, filters (piano, orchestra, chamber, opera, free entry) and
-  a city switcher. It warns when that city's last sweep is more than 10 days old.
-- **City picker** (`app/page.tsx`): `/` lists the cities. A visitor can make one their default;
-  it is kept in a cookie and `/` then opens it directly. `/?choose` always shows the picker.
+- **City page** (`app/[city]/page.tsx`): every upcoming event in date order, grouped by month. The
+  month stays at the top while scrolling, with arrows to the next and previous one. Filters by
+  kind show only when they find something, and featured events are marked as picks. Ticket alerts
+  have their own tab (`?view=tickets`). It warns when that city's last sweep is more than 10 days
+  old.
+- **City picker** (`app/page.tsx`): `/` lists the cities, and `/cities` redirects there.
+  Each city is a square with its name over a photo from `public/cities/`. Add the photo and its
+  credit to `lib/city-photos.ts`; a city without one gets a plain dark square.
 - **Dates**: concert dates and times are local to their city, and "today" is computed in each
   city's time zone (`lib/dates.ts`). The calendar feed writes times in UTC, so one feed can mix
   cities. Past concerts stay in the database and drop off the pages automatically.
@@ -37,12 +41,11 @@ sweep (scheduled)  ──POST /api/ingest──▶  Next.js app  ──▶  Post
 
 | Path | Method | Notes |
 |---|---|---|
-| `/` | GET | City picker, or a redirect to the visitor's default city. |
-| `/<city>` | GET | A city's page. `?f=piano`, `orq`, `cam`, `opera` or `libre` filters it. |
+| `/` | GET | City picker. |
+| `/<city>` | GET | A city's page. `?f=` filters it, for example `jazz` (`lib/filters.ts`). |
 | `/calendar.ics` | GET | iCalendar feed. `?city=<slug>` for one city (default: all); `?f=` too. |
 | `/api/cities` | GET | Cities with time zones and upcoming counts. |
 | `/api/concerts` | GET | Upcoming concerts as JSON; takes `?city=` and `?f=`. |
-| `/prefs/city` | POST | Form post that saves or clears the default city cookie. |
 | `/api/health` | GET | `{"ok":true}` when the database answers. Used by the Docker healthcheck. |
 | `/api/ingest` | POST | Writes a sweep. Requires `Authorization: Bearer <ADMIN_TOKEN>`. |
 
@@ -123,9 +126,9 @@ in `sweeps/` as a record of what was posted.
 
 ```
 app/            pages and API routes
-components/     page sections (concert row, featured, ticket watch)
+components/     page sections (event row, ticket watch)
 lib/            database, ingest validation, queries, dates and time zones, iCalendar,
-                inline markup, the default city cookie
+                inline markup
 migrations/     SQL migrations, applied in filename order
 scripts/        migrate.mjs (migrations), push.sh (post a sweep), guides.mjs (guides to JSON)
 guides/         per-city sweep instructions, one <slug>.md per city

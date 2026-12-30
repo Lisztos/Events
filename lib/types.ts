@@ -9,6 +9,8 @@ export interface Concert {
   time_note: string | null;
   title: string;
   url: string | null;
+  /** Picture on the event's own site. */
+  image_url: string | null;
   venue: string | null;
   /** City slug. */
   city: string;
@@ -57,6 +59,8 @@ export interface WatchItem {
   tag: string;
   title: string;
   url: string | null;
+  /** Picture on the event's own site. */
+  image_url: string | null;
   body: string | null;
   when_text: string | null;
   expires_on: string | null;

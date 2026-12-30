@@ -1,10 +1,11 @@
 Mexico City is the main city: sweep it on every run and expect most listings here.
 
-Look for, in this order:
-1. Solo piano recitals and piano concertos (any orchestra, any venue). These lead the page.
+Look for (no kind ranks above another):
+1. Solo piano recitals and piano concertos (any orchestra, any venue).
 2. The big orchestras' subscription programs: OFUNAM, Orquesta Sinfónica Nacional (OSN),
    Orquesta Filarmónica de la Ciudad de México (OFCM), Sinfónica de Minería.
 3. Chamber music, song recitals, opera (Ópera de Bellas Artes), choral and early music.
+4. Jazz, theater and dance worth going out for, on the sources below or on a venue's own site.
 
 Sources, all in Spanish:
 - Música UNAM, https://musica.unam.mx/calendario: the richest source. OFUNAM at Sala
@@ -28,8 +29,8 @@ Sources, all in Spanish:
 Notes:
 - Bellas Artes, OSN and Ticketmaster often block automated requests (HTTP 403). If a page will
   not load, say so in sweep.notes and do not guess its listings from memory.
-- Free concerts are common at UNAM and Bellas Artes: set free to true and price to "Entrada
-  libre" only when the page says so.
+- Free concerts are common at UNAM and Bellas Artes: set free to true and price to "Free
+  entry" only when the page says so.
 - Prices are in pesos, written like "$150-$400". UNAM often lists a student discount; put it
   in price as text.
 - Student, competition and masterclass concerts are emphasis 0 unless a known soloist plays.

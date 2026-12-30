@@ -1,0 +1,828 @@
+{
+  "sweep": {
+    "source": "admin",
+    "notes": "Translated stored labels and dates to English and added pictures. No listings were re-checked."
+  },
+  "cities": [
+    {
+      "slug": "basel",
+      "region": "Switzerland"
+    },
+    {
+      "slug": "cdmx",
+      "name": "Mexico City",
+      "region": "Mexico"
+    },
+    {
+      "slug": "cuernavaca",
+      "region": "Morelos, Mexico"
+    }
+  ],
+  "concerts": [
+    {
+      "slug": "2026-12-31-sob-silvesterkonzert",
+      "label": "Orchestral",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/db/f1/dbf19b8f-4042-41e5-892a-16c6fcfb7683/sob_webformat_header_bild_silvesterkonzert.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2026-12-31-kob-silvester-nachtklang",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-01-sob-neujahrskonzert",
+      "label": "Orchestral",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/6e/25/6e25d436-a278-455f-a6d5-5efa1b66e2cf/sinfonieorchester_basel_aussen_klassisch_quer__noe_flum.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-01-08-mab-medieval-and-renaissance-recorder-and-keyboards-1123935",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-08-philharmonia-frankfurt-mozart",
+      "label": "Piano and orchestra"
+    },
+    {
+      "slug": "2027-01-08-gdn-double-bill",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-01-10-mab-music-school-chamber-concert-1258336",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-11-mab-amuse-oreille-with-the-youth-choir-atempo-974871",
+      "label": "Choral"
+    },
+    {
+      "slug": "2027-01-11-lps-argerich-opening",
+      "label": "Piano and orchestra",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/20260117_LPS_Kentridge-Argerich_073-scaled.jpg"
+    },
+    {
+      "slug": "2027-01-11-mizmorim-mizmorim-goes-zuerich",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-01-11-mab-zone-experimentale-1076714",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-01-12-lps-hayato-sumino",
+      "label": "Piano and orchestra",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/hayato-sumino-2-clemens-ascher-16x9-1.jpg"
+    },
+    {
+      "slug": "2027-01-13-kob-kostprobe-avi-avital",
+      "label": "Orchestral"
+    },
+    {
+      "slug": "2027-01-13-lps-lim-argerich-pletnev",
+      "label": "Piano and orchestra",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/230605-yunchanlim-0637-f2-james-hole-16-9.jpg"
+    },
+    {
+      "slug": "2027-01-13-amg-maurice-steger",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-14-lps-anna-geniushene",
+      "label": "Solo piano",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/anna-geniushene-mashakushnir-0142794-16-9.jpg"
+    },
+    {
+      "slug": "2027-01-14-lps-argerich-friends",
+      "label": "Chamber",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/marthaargerich-h-16x9-1.jpg"
+    },
+    {
+      "slug": "2027-01-14-les-adieux",
+      "label": "Solo piano"
+    },
+    {
+      "slug": "2027-01-15-lps-tianyao-lyu",
+      "label": "Solo piano",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/tianyao-lyu-fot-wojciechgrzedzinski-16-9.jpg"
+    },
+    {
+      "slug": "2027-01-15-mab-open-chamber-music-1319612",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-15-famb-beethoven-neunte",
+      "label": "Orchestra and choir",
+      "featured_label": "Orchestra and choir"
+    },
+    {
+      "slug": "2027-01-15-lps-brad-mehldau",
+      "label": "Solo piano",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/Brad_Mehldau_3BM_Yoshika_Horita-scaled.jpg"
+    },
+    {
+      "slug": "2027-01-15-uni-orchester-winterkonzert",
+      "label": "Orchestral",
+      "also": "+ Sat 16 · 19:00"
+    },
+    {
+      "slug": "2027-01-16-lps-sophia-liu",
+      "label": "Solo piano",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/2025-06-sophialiu-c-francesmarshall0023-16-9.jpg"
+    },
+    {
+      "slug": "2027-01-16-mab-open-chamber-music-1390736",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-16-mab-recorder-1307803",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-16-lps-argerich-dutoit-gala",
+      "label": "Piano and orchestra",
+      "featured_label": "Piano and orchestra",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/charles-dutoit-alinepaley-0589-1-16-9.jpg"
+    },
+    {
+      "slug": "2027-01-16-gdn-strata",
+      "label": "Contemporary",
+      "also": "+ Sat 16 · 20:30, Sun 17 · 15:00 and 17:00"
+    },
+    {
+      "slug": "2027-01-16-mab-musik-und-szene-1390251",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-01-17-lps-maisky-young-talents",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-17-lps-trifonov-finale",
+      "label": "Solo piano",
+      "featured_label": "Solo piano",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/trifonov-2015-05-0547-v4-jpg-100-1920x1080-1.jpg"
+    },
+    {
+      "slug": "2027-01-18-mab-improvisation-1232772",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-19-mab-trombone-and-cornett-1196079",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-20-mab-ensemble-1197496",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-20-sob-freiheit-piemontesi",
+      "label": "Piano and orchestra",
+      "featured_label": "Piano and orchestra",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/8d/c2/8dc232b7-55ae-4045-baf1-cbdd61eb80bf/sob_webformat_header_bild_freiheit.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-01-21-gdn-inoperabilities",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-01-22-mab-jorge-martinez-escutia-voice-1160800",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-22-sob-museumsnacht",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-22-mab-recorder-1124302",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-22-cmb-ard-preisgewinner",
+      "label": "Orchestral"
+    },
+    {
+      "slug": "2027-01-23-mab-baroque-oboe-1214215",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-24-mab-sing-and-shine-1296297",
+      "label": "Choral"
+    },
+    {
+      "slug": "2027-01-24-sinfonietta-ukraine-europa",
+      "label": "Contemporary",
+      "image_url": "https://baselsinfonietta.ch/images/2026-Visual.jpg"
+    },
+    {
+      "slug": "2027-01-26-mab-recorder-1124303",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-01-26-ignm-100",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-27-mizmorim-hebrew-melody",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/2952/4_Pre-Concert_5er-Bild.webp"
+    },
+    {
+      "slug": "2027-01-28-mizmorim-voice-of-the-soul",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/partners/_default/3356/260518-Webseite-Kunsterinnenbi-lder-Zusammenstellung-LAY03.webp"
+    },
+    {
+      "slug": "2027-01-29-mizmorim-king-davids-lyre",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1653/Konzert-II-6er-Bild.webp"
+    },
+    {
+      "slug": "2027-01-29-mizmorim-strictly-strings",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1644/Gringolts-Quartet.webp"
+    },
+    {
+      "slug": "2027-01-29-mizmorim-violin-phase",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1656/Konzert-IV_6er-Bild.webp"
+    },
+    {
+      "slug": "2027-01-29-mizmorim-changing-light",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1658/Late-Night-Concert_4er-Bild.webp"
+    },
+    {
+      "slug": "2027-01-30-mizmorim-reisetagebuch",
+      "label": "Contemporary",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1670/Matinée-Konzert_Yaron-Deutsch.webp"
+    },
+    {
+      "slug": "2027-01-30-mizmorim-eine-blume-fuer-tabea",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1667/Konzert-V_Tabea-Zimmermann.webp"
+    },
+    {
+      "slug": "2027-01-30-theater-basel-rusalka",
+      "label": "Opera",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/2f/67/2f6752fe-648f-4bd8-90c7-6095de120add/marketing__dsc9666.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-01-31-mizmorim-mizmorim-kids-bogen-vermisst",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-01-31-hsm-daemmerlicht-holliger",
+      "label": "Orchestral"
+    },
+    {
+      "slug": "2027-01-31-mizmorim-saiten-und-felle",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/2958/15_Konzert-VII_6er-Bild.webp"
+    },
+    {
+      "slug": "2027-01-31-mizmorim-geige-im-dreier-team",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1676/Tea-Time-Concert_Mondrian-Ensemble.webp"
+    },
+    {
+      "slug": "2027-01-31-mizmorim-jewish-salon-reloaded",
+      "label": "Chamber",
+      "image_url": "https://cms.mizmorim.com/uploads/_default/1679/Konzert-VIII_Ronny-Spiegel-Friends.webp"
+    },
+    {
+      "slug": "2027-01-31-amg-kit-armstrong",
+      "label": "Piano and orchestra"
+    },
+    {
+      "slug": "2027-02-02-mab-young-early-music-talents-1124305",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-02-02-amg-royal-philharmonic-blechacz",
+      "label": "Piano and orchestra"
+    },
+    {
+      "slug": "2027-02-03-mab-trio-venere-chamber-music-1372448",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-03-gdn-trei",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-02-03-volkssinfoniekonzert-lecocq",
+      "label": "Piano and orchestra",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/6e/25/6e25d436-a278-455f-a6d5-5efa1b66e2cf/sinfonieorchester_basel_aussen_klassisch_quer__noe_flum.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-02-05-mab-young-early-music-talents-1124306",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-02-05-gdn-camerata-variabile",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-02-06-pianotriofest-berner-klaviertrio",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-11-kob-nachtklang-juedisches-museum",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-13-sob-sieben-fuer-beethoven",
+      "label": "Chamber",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/09/d6/09d6eac0-4ebe-4c71-82f5-64fa69e3c8ce/sob_header_bild_ohne_amplitude_kammermusik_am_picassoplatz.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-02-19-pianotriofest-trio-nigun",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-19-hsm-puccini",
+      "label": "Opera",
+      "also": "+ Sat 20 · 19:30, Sun 21 · 14:00 and 18:00"
+    },
+    {
+      "slug": "2027-02-21-pianotriofest-hkb-students",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-21-pianotriofest-trio-chimerico",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-22-kob-fazil-say",
+      "label": "Piano and orchestra"
+    },
+    {
+      "slug": "2027-02-23-sob-poschner-probiert",
+      "label": "Orchestral"
+    },
+    {
+      "slug": "2027-02-23-gdn-stefano-grasso",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-02-24-sob-titan",
+      "label": "Orchestral",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/b1/10/b1100fec-e7cb-484c-895e-5a2990973c05/sob_webformat_header_bild_titan.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-02-25-gdn-ensemble-eeek",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-02-26-interfinity-saiten",
+      "label": "Contemporary",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_4d404b0ff9ee474b8419286117637477~mv2.jpg/v1/fill/w_800,h_533,al_c/2c0c68_4d404b0ff9ee474b8419286117637477~mv2.jpg"
+    },
+    {
+      "slug": "2027-02-26-pianotriofest-anima-eterna",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-27-interfinity-azrieli",
+      "label": "Choral",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_d06be2c64cf248679f66dd75be3505c0~mv2.jpg/v1/fill/w_800,h_533,al_c/2c0c68_d06be2c64cf248679f66dd75be3505c0~mv2.jpg"
+    },
+    {
+      "slug": "2027-02-27-gdn-phoenix-mikropolyphonie",
+      "label": "Contemporary",
+      "also": "+ Sun 28 · 19:00"
+    },
+    {
+      "slug": "2027-02-28-interfinity-malone",
+      "label": "Contemporary",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_5840f7ef4b0b48e4aff68e46582f1065~mv2.png/v1/fill/w_800,h_533,al_c/2c0c68_5840f7ef4b0b48e4aff68e46582f1065~mv2.png"
+    },
+    {
+      "slug": "2027-02-28-kob-kostprobe-conducting-academy",
+      "label": "Orchestral"
+    },
+    {
+      "slug": "2027-02-28-mab-amuse-oreille-with-the-youth-choir-atempo-1296305",
+      "label": "Choral"
+    },
+    {
+      "slug": "2027-02-28-pianotriofest-variable-trio",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-02-28-interfinity-brighde",
+      "label": "Contemporary",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_d7087badd0fe41ca9049e337f19416f1~mv2.jpg/v1/fill/w_800,h_533,al_c/2c0c68_d7087badd0fe41ca9049e337f19416f1~mv2.jpg"
+    },
+    {
+      "slug": "2027-03-01-interfinity-hauser",
+      "label": "Contemporary",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_864f6e441dee4f82a59ca962d4f2a6da~mv2.jpg/v1/fill/w_800,h_533,al_c/2c0c68_864f6e441dee4f82a59ca962d4f2a6da~mv2.jpg"
+    },
+    {
+      "slug": "2027-03-02-mab-trombone-and-cornett-1124313",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-02-interfinity-singers",
+      "label": "Choral",
+      "image_url": "https://static.wixstatic.com/media/5f5c48_3d4634449043458691f0c134702274b7~mv2.jpg/v1/fill/w_800,h_533,al_c/5f5c48_3d4634449043458691f0c134702274b7~mv2.jpg"
+    },
+    {
+      "slug": "2027-03-03-interfinity-savall",
+      "label": "Early music",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_57cb645a15a64647a0325529f6516247~mv2.jpg/v1/fill/w_800,h_533,al_c/2c0c68_57cb645a15a64647a0325529f6516247~mv2.jpg"
+    },
+    {
+      "slug": "2027-03-04-interfinity-undr",
+      "label": "Contemporary",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_8ace98da03f14e2191d8571e657ba056~mv2.png/v1/fill/w_800,h_533,al_c/2c0c68_8ace98da03f14e2191d8571e657ba056~mv2.png"
+    },
+    {
+      "slug": "2027-03-04-famb-diaspora",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-04-gdn-nikel-nemtsov",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-05-mab-harpsichord-1124314",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-05-amg-yulianna-avdeeva",
+      "label": "Solo piano"
+    },
+    {
+      "slug": "2027-03-06-pianotriofest-closing-concert",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-03-06-mab-julie-mon-amour-1391733",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-07-sob-kunstvoll-boehmisch",
+      "label": "Chamber",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/d7/ec/d7ecc27d-a00b-49b8-85c6-2bd73f42fa4c/sob_header_bild_ohne_amplitude_kammermusik_am_picassoplatz.jpg__1200x630_crop_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-03-08-mab-renaissance-flute-1283066",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-08-kob-mozart-mitridate",
+      "label": "Opera"
+    },
+    {
+      "slug": "2027-03-08-ensemble-diagonal",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-09-mab-voice-1124315",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-11-tuba-dialog",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-03-11-gdn-nachtstrom-116",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-12-mab-early-music-1124316",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-12-cmb-ella-van-poucke",
+      "label": "Orchestral"
+    },
+    {
+      "slug": "2027-03-13-sob-atriumkonzert-trialog",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-03-13-gdn-blue-shroud-band",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-14-gdn-sonic-space",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-14-amg-voltchok-friends",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-03-15-amg-suisse-romande-fujita",
+      "label": "Piano and orchestra"
+    },
+    {
+      "slug": "2027-03-16-mab-viola-da-gamba-1124317",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-16-gdn-aya-metwalli",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-17-mab-figured-bass-day-1124318",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-17-sob-dvorak-stabat-mater",
+      "label": "Orchestra and choir",
+      "image_url": "https://www.sinfonieorchesterbasel.ch/media/filer_public_thumbnails/filer_public/f3/80/f380c523-ba9c-4e68-acf8-2b9df3f9dcd8/sinfonieorchester_basel_aussen_klassisch_mit_markus_poschner_quer__noe_flum.jpg__1200x630_crop_subject_location-6158%2C3100_subsampling-2_upscale.webp"
+    },
+    {
+      "slug": "2027-03-18-mab-agnieszka-milewska-voice-1378335",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-18-mab-machaut-ensemble-1228271",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-18-gdn-ignm-unapologetic-notes",
+      "label": "Contemporary"
+    },
+    {
+      "slug": "2027-03-19-mab-violin-1188300",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-03-19-lucerne-ticciati-mozart-requiem",
+      "label": "Orchestra and choir",
+      "image_url": "https://www.lucernefestival.ch/media/thumbnails/filer_public/33/4e/334ed530-3bb1-4550-9aa0-5ac54fcb75e0/141_colour_medium_-_robin_ticciati_nov_2022_1_c_benjamin_ealavoa.jpg__1920x1920_q85_subject_location-1400%2C868_subsampling-2_upscale.jpg"
+    },
+    {
+      "slug": "2027-03-20-osterfestspiele-beethoven-fidelio",
+      "label": "Opera",
+      "also": "+ Tue 23 · 18:00, Sun 28 · 18:00",
+      "image_url": "https://www.festspielhaus.de/thumbnail/134/crop/1200/630/80/b8ff3d6a08e205c4e4d53b070fab01d0cd3377be/"
+    },
+    {
+      "slug": "2027-03-20-lucerne-jussen-duo",
+      "label": "Solo piano",
+      "image_url": "https://www.lucernefestival.ch/media/thumbnails/filer_public/af/12/af12e032-1114-4eb1-9c2d-3b7e3bcc0711/badde7e7_jussen_lucas_arthur08_c_marco_borggreve_klein.jpg__1920x1920_q85_subject_location-2430%2C1161_subsampling-2_upscale.jpg"
+    },
+    {
+      "slug": "2027-03-21-osterfestspiele-brahms-beethoven",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/942/crop/1200/630/80/6fd04f32893707d799fa5dba86bcc3ede95ea172/"
+    },
+    {
+      "slug": "2027-03-21-osterfestspiele-himmlische-klaenge",
+      "label": "Choral",
+      "image_url": "https://www.festspielhaus.de/thumbnail/943/crop/1200/630/80/28e342b905f94901e215aa02c56b6429255d8a8f/"
+    },
+    {
+      "slug": "2027-03-21-lucerne-widmann-tetzlaff",
+      "label": "Orchestral",
+      "image_url": "https://www.lucernefestival.ch/media/thumbnails/filer_public/37/6c/376c27f2-2544-4e9d-baf4-06116d6bd8b9/e5071f6d_tetzlaff_christian2_c_giorgia_bertazzi.jpg__1920x1920_q85_subject_location-1164%2C684_subsampling-2_upscale.jpg"
+    },
+    {
+      "slug": "2027-03-21-osterfestspiele-lucas-arthur-jussen",
+      "label": "Piano and orchestra",
+      "image_url": "https://www.festspielhaus.de/thumbnail/140/crop/1200/630/80/834f6ff9f2df643b6b4107ec76aa7a0ff13388f6/"
+    },
+    {
+      "slug": "2027-03-22-osterfestspiele-klarinette-und-streichquartett",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/944/crop/1200/630/80/af60f7e29bf63a7bc579c3353bf01ab65973367a/"
+    },
+    {
+      "slug": "2027-03-22-osterfestspiele-beethoven-missa-solemnis",
+      "label": "Orchestra and choir",
+      "image_url": "https://www.festspielhaus.de/thumbnail/139/crop/1200/630/80/4f3ce431b04814b4ca590f180613d686bca3264b/"
+    },
+    {
+      "slug": "2027-03-23-osterfestspiele-glanztoene",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/942/crop/1200/630/80/6fd04f32893707d799fa5dba86bcc3ede95ea172/"
+    },
+    {
+      "slug": "2027-03-23-kob-schumanns-passion",
+      "label": "Orchestra and choir"
+    },
+    {
+      "slug": "2027-03-24-osterfestspiele-kopfkino",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/942/crop/1200/630/80/6fd04f32893707d799fa5dba86bcc3ede95ea172/"
+    },
+    {
+      "slug": "2027-03-24-osterfestspiele-schumann-berlioz",
+      "label": "Orchestral",
+      "image_url": "https://www.festspielhaus.de/thumbnail/144/crop/1200/630/80/f816f758c87b96012271cadce1b5dd865160de81/"
+    },
+    {
+      "slug": "2027-03-25-osterfestspiele-doppelpass",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/942/crop/1200/630/80/6fd04f32893707d799fa5dba86bcc3ede95ea172/"
+    },
+    {
+      "slug": "2027-03-25-osterfestspiele-sibelius-violinkonzert",
+      "label": "Orchestral",
+      "image_url": "https://www.festspielhaus.de/thumbnail/138/crop/1200/630/80/700358adb3512511190146cf686953baa6a5ca8c/"
+    },
+    {
+      "slug": "2027-03-25-osterfestspiele-thank-you-for-the-music",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/942/crop/1200/630/80/6fd04f32893707d799fa5dba86bcc3ede95ea172/"
+    },
+    {
+      "slug": "2027-03-26-osterfestspiele-20-finger-100-saiten",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/1305/crop/1200/630/80/17e9014f0528cd474ccae0ca8f316caa308de6e9/"
+    },
+    {
+      "slug": "2027-03-26-osterfestspiele-streichtrios",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/941/crop/1200/630/80/bc2e70e96d1a36782db6f8caa1918981f7a0049d/"
+    },
+    {
+      "slug": "2027-03-26-bgv-rossini-petite-messe",
+      "label": "Orchestra and choir"
+    },
+    {
+      "slug": "2027-03-26-osterfestspiele-mozart-requiem",
+      "label": "Orchestra and choir",
+      "image_url": "https://www.festspielhaus.de/thumbnail/1513/crop/1200/630/80/9651cd64cc9a56c55b47f38508b37d74f4b21a6f/"
+    },
+    {
+      "slug": "2027-03-26-lps-buchbinder-beethoven",
+      "label": "Solo piano",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/rudolfbuchbinder05-marco-borggreve-16x9-1.jpg"
+    },
+    {
+      "slug": "2027-03-27-osterfestspiele-mahler-quartett",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/941/crop/1200/630/80/bc2e70e96d1a36782db6f8caa1918981f7a0049d/"
+    },
+    {
+      "slug": "2027-03-27-osterfestspiele-peter-und-der-wolf",
+      "label": "Chamber"
+    },
+    {
+      "slug": "2027-03-27-osterfestspiele-seong-jin-cho",
+      "label": "Solo piano",
+      "image_url": "https://www.festspielhaus.de/thumbnail/136/crop/1200/630/80/df92ec98529eea68d976ea9d925ce91f4e088261/"
+    },
+    {
+      "slug": "2027-03-27-osterfestspiele-klezmer-late-night",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/1368/crop/1200/630/80/933255a4d654db407521ef31637b6a090e93e030/"
+    },
+    {
+      "slug": "2027-03-28-osterfestspiele-festliche-blaesermusik",
+      "label": "Chamber",
+      "image_url": "https://www.festspielhaus.de/thumbnail/942/crop/1200/630/80/6fd04f32893707d799fa5dba86bcc3ede95ea172/"
+    },
+    {
+      "slug": "2027-03-29-osterfestspiele-bundesjugendorchester",
+      "label": "Orchestral",
+      "image_url": "https://www.festspielhaus.de/thumbnail/129/crop/1200/630/80/9d14f93a60e6a86a4288bba802b99c2335a2b4d8/"
+    },
+    {
+      "slug": "2027-01-20-victor-hidalgo-piano",
+      "label": "Solo piano",
+      "featured_label": "Solo piano · festival opener",
+      "title": "Víctor Hidalgo, piano: Scriabin, Prokofiev, Bach-Busoni, Rachmaninoff"
+    },
+    {
+      "slug": "2027-01-22-wilson-liu-piano",
+      "label": "Solo piano"
+    },
+    {
+      "slug": "2027-01-23-santiago-pineirua-piano",
+      "label": "Solo piano"
+    },
+    {
+      "slug": "2027-01-24-duran-florencia-dos-pianos",
+      "label": "Two pianos",
+      "title": "Argentina Durán and Eduardo Florencia, two pianos"
+    },
+    {
+      "slug": "2027-01-24-ojuem-victor-hidalgo-schumann",
+      "label": "Piano and orchestra",
+      "featured_label": "Piano and orchestra",
+      "title": "OJUEM and Víctor Hidalgo: Schumann's Piano Concerto"
+    },
+    {
+      "slug": "2027-01-28-alexander-vivero-piano",
+      "label": "Solo piano",
+      "title": "Alexander Vivero, piano: Schumann and Chopin"
+    },
+    {
+      "slug": "2027-01-29-leonardo-miranda-piano",
+      "label": "Solo piano"
+    },
+    {
+      "slug": "2027-01-30-maria-teresa-frenk-piano",
+      "label": "Solo piano"
+    },
+    {
+      "slug": "2027-01-31-madrigalistas-tres-barrocos",
+      "label": "Early music"
+    },
+    {
+      "slug": "2027-02-04-valentina-lisitsa-chopin",
+      "label": "Solo piano",
+      "featured_label": "Solo piano · visiting artist",
+      "title": "Valentina Lisitsa, piano: all Chopin"
+    },
+    {
+      "slug": "2027-02-06-mauricio-nader-beethoven",
+      "label": "Solo piano",
+      "title": "Mauricio Náder, piano: Beethoven, *Appassionata* and *Pathétique*"
+    },
+    {
+      "slug": "2027-02-07-ojuem-sebastian-espinosa-stravinski",
+      "label": "Piano and orchestra",
+      "title": "OJUEM and Sebastián Espinosa: Stravinsky and *Scheherazade*"
+    },
+    {
+      "slug": "2027-02-10-mineria-mexico-sinfonico",
+      "label": "Orchestral",
+      "ticket_vendor": null
+    },
+    {
+      "slug": "2027-02-12-angel-lopez-piano",
+      "label": "Solo piano",
+      "featured_label": "Solo piano",
+      "title": "Ángel López, piano: Liszt's *Dante* and *Pictures at an Exhibition*"
+    },
+    {
+      "slug": "2027-02-13-elias-manzo-piano",
+      "label": "Solo piano",
+      "title": "Elías Manzo, piano: Bach, Schubert, Mendelssohn, Chopin, Balakirev"
+    },
+    {
+      "slug": "2027-02-18-raquel-fisk-brahms-handel",
+      "label": "Solo piano",
+      "featured_label": "Solo piano"
+    },
+    {
+      "slug": "2027-02-20-miki-aoki-piano",
+      "label": "Solo piano",
+      "title": "Miki Aoki, piano: Handel, Haydn, Tchaikovsky, Lachenmann, Schubert"
+    },
+    {
+      "slug": "2027-02-21-ojuem-raquel-fisk-beethoven-1",
+      "label": "Piano and orchestra",
+      "title": "OJUEM and Raquel Fisk: Beethoven's First Concerto and *Also sprach Zarathustra*"
+    },
+    {
+      "slug": "2027-02-26-trio-siqueiros-beethoven",
+      "label": "Chamber",
+      "title": "Trío Siqueiros: Beethoven trios"
+    },
+    {
+      "slug": "2027-02-11-goethe-y-beethoven-conferencia-concierto",
+      "title": "Goethe and Beethoven: lecture-recital"
+    },
+    {
+      "slug": "2027-02-17-kosower-levinson-chelo-piano",
+      "title": "Mark Kosower, cello, and Max Levinson, piano"
+    },
+    {
+      "slug": "2027-02-27-quijano-montiel-violin-piano",
+      "title": "Emmanuel Quijano, violin, and Víctor Montiel, piano"
+    },
+    {
+      "slug": "2027-03-05-interfinity-sisyphe",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_13fe9ded59894c1190812a350f32c2fb~mv2.jpg/v1/fill/w_800,h_533,al_c/2c0c68_13fe9ded59894c1190812a350f32c2fb~mv2.jpg"
+    }
+  ],
+  "watch": [
+    {
+      "slug": "basel-le-piano-symphonique-2027",
+      "image_url": "https://lepianosymphonique.ch/wp-content/uploads/2026/09/lps-visual.jpg",
+      "tag": "Just added",
+      "when_text": "11 to 17 Jan · KKL Luzern"
+    },
+    {
+      "slug": "basel-mizmorim-2027",
+      "image_url": "https://cms.mizmorim.com/uploads/home/_fallback/260518-MIZMORIM-27-PLAKAT-F4-PFILE-2-1.png",
+      "tag": "On sale",
+      "when_text": "27 to 31 Jan · Basel"
+    },
+    {
+      "slug": "basel-interfinity-2027",
+      "image_url": "https://static.wixstatic.com/media/2c0c68_4d404b0ff9ee474b8419286117637477~mv2.jpg/v1/fill/w_800,h_533,al_c/2c0c68_4d404b0ff9ee474b8419286117637477~mv2.jpg",
+      "tag": "Just added",
+      "when_text": "Fri 26 Feb · 18:30 and 21:30 · Messe Basel"
+    },
+    {
+      "slug": "basel-osterfestspiele-2027",
+      "image_url": "https://www.festspielhaus.de/thumbnail/477/crop/1200/630/80/108e02723eecfceec5b697f840f56c01246d6077/",
+      "tag": "On sale",
+      "when_text": "20 to 29 Mar · Baden-Baden"
+    },
+    {
+      "slug": "ix-festival-internacional-de-piano-unam",
+      "tag": "Just added",
+      "when_text": "20 Jan to 21 Feb · CCU UNAM and San Ildefonso"
+    }
+  ]
+}

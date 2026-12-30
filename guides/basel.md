@@ -1,15 +1,17 @@
-Basel covers the city itself plus classical festivals within about two hours by car or
+Basel covers the city itself plus festivals within about two hours by car or
 train. Sources are in German or French; write title, program and the featured texts in
-English, keeping work titles in *italics*. Keep the label in Spanish as for every city. The
+English, keeping work titles in *italics*. Labels are in English too. The
 Basel season runs September to June; in summer the festivals carry the listings.
 
-In Basel, include:
-1. Piano first: recitals ("Klavierabend", "Rezital") and piano concertos.
+In Basel, include (no kind ranks above another):
+1. Piano recitals ("Klavierabend", "Rezital") and piano concertos.
 2. Orchestras: Sinfonieorchester Basel (SOB) and Kammerorchester Basel (KOB).
 3. Chamber music, song recitals ("Liederabend"), opera, choral, early and contemporary music.
-4. Jazz at the jazz clubs and the Jazzcampus (an exception to the classical-only rule):
+4. Jazz at the jazz clubs and the Jazzcampus:
    label "Jazz", tags ["jazz"] (add "piano" for a pianist-led set), tone "c", emphasis 1.
-5. Every concert of the University of Basel and of the music schools: emphasis 0 and tone "c",
+5. Theater and dance: label "Theater" or "Dance", tag "theater" or "dance". Say in the program
+   which language a play is in.
+6. Every concert of the University of Basel and of the music schools: emphasis 0 and tone "c",
    except faculty recitals, named guest artists and the university orchestra's main concerts.
 
 Basel sources (source "other" unless stated):
@@ -20,7 +22,7 @@ Basel sources (source "other" unless stated):
   and star soloists; the best source for piano recitals.
 - Stadtcasino Basel, https://www.stadtcasino-basel.ch/de/programm/veranstaltungen/: the hall's
   own calendar, to catch what the others miss.
-- Theater Basel, https://www.theater-basel.ch/: opera only. An opera run is one entry with
+- Theater Basel, https://www.theater-basel.ch/: opera, theater and dance. A run is one entry with
   "date", "end_date" and "time_note" such as "varias funciones". Often blocks automated
   requests; note it in sweep.notes.
 - Gare du Nord, https://www.garedunord.ch/programm/: contemporary music, tag "contemporary".
@@ -45,9 +47,9 @@ Basel festivals (every concert, one entry each; tag "festival" as well):
 
 Festivals within two hours (Zürich, Luzern, Bern, Solothurn, Aarau, Murten, Freiburg im
 Breisgau, Baden-Baden, Colmar, Mulhouse, Strasbourg and similar):
-- Include every concert of classical and piano festivals in that radius, one entry each,
-  tag "festival" as well. Piano concerts still rank first. No ordinary season concerts from
-  those towns, only festivals.
+- Include every concert of classical, piano and jazz festivals in that radius, one entry each, tag
+  "festival" as well. For theater festivals, include the productions that stand out. No ordinary
+  season concerts from those towns, only festivals.
 - Put the town in "venue", for example "KKL Luzern, Luzern"; city stays "basel".
 - Known festivals:
   - Le Piano Symphonique, Luzern, January, https://lepianosymphonique.ch/ (programme also at
@@ -63,9 +65,9 @@ Breisgau, Baden-Baden, Colmar, Mulhouse, Strasbourg and similar):
   - Osterfestspiele Baden-Baden, Festspielhaus, around Easter, https://www.festspielhaus.de/
     (the Festspielhaus's other festival weeks count too, its single concerts do not).
   - Festival International de Colmar, July, https://www.festival-colmar.com/
-- Search on each run for other classical festivals in that radius ("Musikfestival",
-  "Festspiele", "Klavierfestival", "Festwochen", "festival de musique", "piano festival") and
-  add those you can read on the festival's own site. Name what you found or ruled out in
+- Search on each run for other festivals in that radius ("Musikfestival", "Jazzfestival",
+  "Theaterfestival", "Festspiele", "Klavierfestival", "Festwochen", "festival de musique", "piano
+  festival") and add those you can read on the festival's own site. Name what you found or ruled out in
   sweep.notes.
 - Festival programmes are often published months ahead: include everything announced within
   the sweep window, and mark on_sale from the festival's ticket page.

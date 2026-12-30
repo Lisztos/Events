@@ -5,13 +5,13 @@
 /** Time zone of the original listings; used where no city is given. */
 export const TZ = "America/Mexico_City";
 
-export const WEEKDAYS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-export const WEEKDAYS_LONG = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-export const MONTHS = [
-  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WEEKDAYS_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
 ];
-export const MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Today's date in a time zone as YYYY-MM-DD. */
 export function todayIn(tz: string, now: Date = new Date()): string {
@@ -103,22 +103,22 @@ export function monthKey(d: string): string {
   return d.slice(0, 7);
 }
 
-/** "Octubre 2026" */
+/** "October 2026" */
 export function monthHeading(key: string): string {
   const [y, m] = key.split("-").map(Number);
   return `${MONTHS[m - 1]} ${y}`;
 }
 
-/** "22 oct" */
+/** "22 Oct" */
 export function shortDate(d: string): string {
   const [, m, dd] = parts(d);
   return `${dd} ${MONTHS_SHORT[m - 1]}`;
 }
 
-/** "jueves 22 de octubre de 2026" */
+/** "Thursday 22 October" */
 export function longDate(d: string): string {
-  const [y, m, dd] = parts(d);
-  return `${WEEKDAYS_LONG[utc(d).getUTCDay()]} ${dd} de ${MONTHS[m - 1].toLowerCase()} de ${y}`;
+  const [, m, dd] = parts(d);
+  return `${WEEKDAYS_LONG[utc(d).getUTCDay()]} ${dd} ${MONTHS[m - 1]}`;
 }
 
 /** "19:00:00" -> "19:00" */

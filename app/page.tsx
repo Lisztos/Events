@@ -1,66 +1,73 @@
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { DefaultCityForm } from "@/components/DefaultCityForm.tsx";
-import { shortDate } from "@/lib/dates.ts";
-import { DEFAULT_CITY_COOKIE } from "@/lib/prefs.ts";
-import { listCities, WINDOW_DAYS } from "@/lib/queries.ts";
+import { SiteBar, SiteFooter } from "@/components/SiteChrome.tsx";
+import { CITY_PHOTOS } from "@/lib/city-photos.ts";
+import { SITE_NAME } from "@/lib/site.ts";
+import { listCities } from "@/lib/queries.ts";
 
 export const dynamic = "force-dynamic";
 
-type Search = Promise<Record<string, string | string[] | undefined>>;
-
-// The city picker. With a saved default city, "/" goes straight to it;
-// "/?choose" always shows the picker.
-export default async function Home({ searchParams }: { searchParams: Search }) {
-  const choose = (await searchParams).choose !== undefined;
-  const saved = (await cookies()).get(DEFAULT_CITY_COOKIE)?.value;
+/** The homepage: the list of cities. */
+export default async function Home() {
   const cities = await listCities();
-  if (saved && !choose && cities.some((c) => c.slug === saved)) redirect(`/${saved}`);
 
   return (
-    <main className="wrap">
-      <header className="masthead">
-        <p className="eyebrow">Digest · Classical concerts</p>
-        <h1 className="title">Events</h1>
-        <p className="lede">
-          Classical concerts for the next month, ranked piano first: solo piano and concertos, then orchestras,
-          chamber music, recitals and opera. Choose a city. Make one your default and this page will open it
-          for you next time.
-        </p>
-      </header>
+    <>
+      <SiteBar />
+      <main>
+        <header className="hero dark">
+          <div className="wrap">
+            <p className="eyebrow">Handpicked events, city by city</p>
+            <h1 className="title">{SITE_NAME}</h1>
+            <p className="lede">
+              The jazz, theater, classical music and festivals I would love to go to, plus anything else worth
+              leaving the house for.
+            </p>
+            <a className="btn" href="#cities-h">
+              Choose a city
+            </a>
+          </div>
+        </header>
 
-      <section className="section" aria-labelledby="cities-h">
-        <h2 className="section-h" id="cities-h">
-          Cities
-        </h2>
-        {cities.length === 0 ? (
-          <p className="empty">No cities yet. They appear here after the first sweep.</p>
-        ) : (
-          <ul className="city-list">
-            {cities.map((c) => (
-              <li key={c.slug} className="city-card">
-                <a className="city-link" href={`/${c.slug}`}>
-                  <span className="city-name">{c.name}</span>
-                  {c.region && <span className="city-region">{c.region}</span>}
-                </a>
-                <p className="city-stats">
-                  {c.upcoming === 0
-                    ? `Nothing in the next ${WINDOW_DAYS} days`
-                    : `${c.upcoming} concert${c.upcoming === 1 ? "" : "s"} in the next ${WINDOW_DAYS} days`}
-                  {c.next_date && ` · next ${shortDate(c.next_date)}`}
-                </p>
-                <DefaultCityForm city={c.slug} isDefault={c.slug === saved} back="/?choose" />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <section className="section wrap" aria-labelledby="cities-h">
+          <p className="eyebrow">Cities</p>
+          <h2 className="section-h" id="cities-h">
+            Choose a city
+          </h2>
+          {cities.length === 0 ? (
+            <p className="empty">No cities yet.</p>
+          ) : (
+            <ul className="city-list">
+              {cities.map((c) => {
+                const photo = CITY_PHOTOS[c.slug];
+                return (
+                  <li key={c.slug}>
+                    <div className="city-card dark">
+                      {photo && <img className="city-photo" src={photo.src} alt="" />}
+                      <h3 className="city-name">
+                        {/* The link's ::after covers the card, so the whole card is clickable. */}
+                        <a className="city-link" href={`/${c.slug}`}>
+                          {c.name}
+                        </a>
+                      </h3>
+                    </div>
+                    {photo && (
+                      <p className="city-credit">
+                        <a href={photo.source}>Photo</a>: {photo.author}, <a href={photo.licenseUrl}>{photo.license}</a>,
+                        cropped
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
 
-      <footer className="footer">
+      </main>
+      <SiteFooter>
         <p>
           <a href="/calendar.ics">Calendar feed, all cities</a> · <a href="/api/cities">Cities (JSON)</a>
         </p>
-      </footer>
-    </main>
+      </SiteFooter>
+    </>
   );
 }

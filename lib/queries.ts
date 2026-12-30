@@ -5,7 +5,7 @@ import type { City, Concert, Sweep, WatchItem } from "./types.ts";
 
 export const WINDOW_DAYS = 30;
 
-const CONCERT_COLS = `c.slug, c.date, c.end_date, c.time, c.time_note, c.title, c.url, c.venue, c.city,
+const CONCERT_COLS = `c.slug, c.date, c.end_date, c.time, c.time_note, c.title, c.url, c.image_url, c.venue, c.city,
   ci.name AS city_name, ci.region AS city_region, ci.timezone AS city_timezone,
   c.label, c.tone, c.tags, c.free, c.program, c.price, c.also, c.on_sale, c.on_sale_date,
   c.ticket_url, c.ticket_vendor, c.emphasis, c.featured_rank, c.featured_label, c.featured_title,
@@ -76,19 +76,9 @@ export function splitWindow(concerts: Concert[], today: string) {
   };
 }
 
-export async function featuredConcerts(city: string): Promise<Concert[]> {
-  const { rows } = await pool().query<Concert>(
-    `SELECT ${CONCERT_COLS} ${FROM}
-     WHERE ${UPCOMING} AND c.city = $1 AND c.featured_rank IS NOT NULL
-     ORDER BY c.featured_rank, c.date LIMIT 5`,
-    [city],
-  );
-  return rows;
-}
-
 export async function activeWatchItems(city: string): Promise<WatchItem[]> {
   const { rows } = await pool().query<WatchItem>(
-    `SELECT w.slug, w.city, w.kind, w.tag, w.title, w.url, w.body, w.when_text, w.expires_on
+    `SELECT w.slug, w.city, w.kind, w.tag, w.title, w.url, w.image_url, w.body, w.when_text, w.expires_on
      FROM watch_items w JOIN cities ci ON ci.slug = w.city
      WHERE w.active AND w.city = $1 AND (w.expires_on IS NULL OR w.expires_on >= ${CITY_TODAY})
      ORDER BY array_position(ARRAY['none','soon','low','new'], w.kind), w.expires_on NULLS LAST, w.title`,
@@ -97,11 +87,11 @@ export async function activeWatchItems(city: string): Promise<WatchItem[]> {
   return rows;
 }
 
-/** The most recent sweep that covered this city. */
+/** The most recent sweep that covered this city. Edits posted by hand (source "admin") read no venues. */
 export async function lastSweep(city: string): Promise<Sweep | null> {
   const { rows } = await pool().query<Sweep>(
     `SELECT source, cities, concerts_seen, notes, created_at FROM sweeps
-     WHERE $1 = ANY(cities) ORDER BY created_at DESC LIMIT 1`,
+     WHERE $1 = ANY(cities) AND source IS DISTINCT FROM 'admin' ORDER BY created_at DESC LIMIT 1`,
     [city],
   );
   return rows[0] ?? null;
