@@ -17,7 +17,7 @@ export function SiteBar() {
   );
 }
 
-/** Dark band at the bottom of every page, with an oversized wordmark. */
+/** Dark band at the bottom of every page, with an oversized wordmark and the legal lines. */
 export function SiteFooter({ children }: { children: ReactNode }) {
   return (
     <footer className="footer dark">
@@ -26,6 +26,15 @@ export function SiteFooter({ children }: { children: ReactNode }) {
         <p className="wordmark" aria-hidden="true">
           {SITE_NAME}
         </p>
+        <div className="legal">
+          <p>
+            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+          </p>
+          <p>
+            Event names, pictures and logos belong to their owners. This is a personal list, not affiliated
+            with the venues or organizers.
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -547,6 +547,20 @@ a.month-go:hover { background: var(--ink); color: var(--bg); }
   color: var(--ink);
 }
 
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 48px;
+  margin-top: 24px;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legal p { max-width: 64ch; }
+
 @media (max-width: 640px) {
   .bar-nav { gap: 4px 16px; font-size: 11px; }
   .watch-row:has(.watch-img) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
