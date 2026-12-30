@@ -1,6 +1,6 @@
 # Sweep: prompt and JSON format
 
-How the scheduled sweep (Claude Desktop) collects concerts and posts them to the site.
+How the scheduled sweep (Claude Desktop) collects events and posts them to the site.
 
 - Endpoint: `POST <SITE_URL>/api/ingest`
 - Auth: `Authorization: Bearer <ADMIN_TOKEN>` (the value of `ADMIN_TOKEN` in `.env`)
@@ -98,7 +98,8 @@ Cities:
   (which venues to read and what to look for). It is not shown on the page; the sweep reads it
   from `GET /api/cities`. The guides live in `guides/<slug>.md`; after editing one, run
   `node scripts/guides.mjs > /tmp/guides.json` and post that file.
-- Existing cities: `cdmx` (Ciudad de México), `cuernavaca` and `basel`. `GET /api/cities` lists them all.
+- Existing cities: `cdmx` (Ciudad de México), `cuernavaca` and `basel`.
+  `GET /api/cities` lists them all.
 
 Concerts and watch items:
 
@@ -112,10 +113,10 @@ Concerts and watch items:
 - `title`: required for a new concert, together with `date`.
 - `city`: the slug of an existing city, or of one created under `cities` in the same request.
   Required for new concerts and watch items. Matched case-insensitively, so `"CDMX"` works.
-- `tone`: `"a"`, `"b"` or `"c"`, the colour of the label chip.
-- `tags`: lowercase hyphenated strings. The page filters use `piano`, `piano-concerto`,
-  `orchestral`, `chamber`, `recital` and `opera`; `cervantino` adds a chip. Others are allowed,
-  such as `jazz`.
+- `tone`: `"a"`, `"b"` or `"c"`. Still accepted, but the page no longer shows it.
+- `tags`: lowercase hyphenated strings. The page filters use `jazz`, `theater`, `dance`, `festival`,
+  `piano`, `piano-concerto`, `orchestral`, `chamber`, `recital`, `opera`, `choral`, `early` and
+  `contemporary`; `cervantino` adds a chip. Others are allowed.
 - `on_sale`: `on_sale`, `not_yet`, `low`, `sold_out` or `unknown`.
 - `emphasis`: `1` for a normal row, `0` for a minor one.
 - `featured_rank`: integer 1 to 99, or `null` for not featured. Each city page shows its top 5.
@@ -153,9 +154,10 @@ Concerts and watch items:
 Replace `<SITE_URL>` and `<ADMIN_TOKEN>` before using it.
 
 ```text
-You maintain Events, a site listing classical concerts by city, ranked piano
-first. On each run, sweep every city, build one JSON file, and POST it to the
-site.
+You maintain Adrian's List, a site of curated events by city: things its owner would
+love to go to, such as jazz, theater, classical music and festivals. The JSON
+calls every event a "concert", whatever its kind. On each run, sweep every
+city, build one JSON file, and POST it to the site.
 
 STEP 1: Read what the site already has
 GET <SITE_URL>/api/cities
@@ -171,10 +173,12 @@ venues to read, what to look for, how the sources list repeat dates, and
 which "source" value to use. Read the pages listed in the guide and in the
 city's "sources". If a city has no guide, read its sources and apply the
 rules below.
-Include classical music only: solo piano, piano concertos, orchestral, chamber,
-recitals, opera, choral, early and contemporary music. Skip everything else,
-unless a city's guide widens it (for example jazz clubs, or festivals in nearby
-towns); the guide wins.
+Include events worth going out for: jazz, theater, dance, classical music of
+every kind (piano, orchestral, chamber, opera, choral, early, contemporary),
+festivals, and other cultural events that stand out. This is a curated list,
+not a full calendar: skip pop and arena shows, tribute and candlelight shows,
+club nights, and trade or business events. A city's guide can widen or narrow
+this; the guide wins.
 Only include what you actually read on a source page in this run. Never invent
 or guess a date, time, price, URL or ticket status; leave the field out instead.
 
@@ -194,27 +198,30 @@ Concerts
 - city is the slug of the city the concert is in, from Step 1. Dates and
   times are local to that city.
 - label is a short Spanish category: Piano solo, Piano y orquesta, Sinfónico,
-  Sinfónico-coral, Cámara, Recital, Ópera, Antigua, Contemporánea, Coral.
-- tone: "a" for piano and major orchestral or choral events, "b" for chamber,
-  recital and opera, "c" for early music, screenings and minor listings.
-- tags: use piano, piano-concerto, orchestral, chamber, recital, opera where
-  they apply (the site filters depend on them); add choral, early,
-  contemporary, screening, visiting as needed. A piano concerto gets
+  Sinfónico-coral, Cámara, Recital, Ópera, Antigua, Contemporánea, Coral, Jazz,
+  Teatro, Danza, Festival, Cine, Exposición.
+- tone: "a" for major events, "b" for normal ones, "c" for minor listings.
+- tags: use jazz, theater, dance, festival, piano, piano-concerto, orchestral,
+  chamber, recital, opera, choral, early, contemporary where they apply (the
+  site filters depend on them); add film, exhibition, screening, visiting as
+  needed. Every event of a festival gets "festival" as well as its own kind. A piano concerto gets
   ["piano-concerto", "piano", "orchestral"].
 - on_sale: "on_sale", "not_yet", "low", "sold_out" or "unknown". Use "unknown"
   unless the ticket page shows the state. With "not_yet", add on_sale_date if
   it is published.
 - url is the venue or organiser page; ticket_url is the direct purchase page.
 - emphasis: 1 normally, 0 for minor listings.
-- program: one to three sentences in English: works, performers, conductor.
+- program: one to three sentences in English: works, performers, conductor,
+  or for theater the play, director and language.
   Translate from the source language. Use *italics* for work titles.
 - source: the value the city's guide gives for that source, otherwise
   "other".
 
 Featured (up to 5, per city)
-- For each city, pick the up to five most worthwhile concerts in its next
-  30 days, piano first. Give them featured_rank 1 to 5, featured_blurb (what it is) and
-  featured_why (why it leads, starting with "**Why it matters:**").
+- For each city, pick the up to five most worthwhile events in its next 30
+  days, whatever their kind, and mix kinds when the quality allows. Give them
+  featured_rank 1 to 5, featured_blurb (what it is) and featured_why (why it
+  leads, starting with "**Why it matters:**").
 - For every concert on the site that has a featured_rank and is not in your
   new top five, send its slug with "featured_rank": null.
 
