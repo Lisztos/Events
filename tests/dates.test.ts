@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isValidTimeZone, todayIn, zonedToUtc } from "../lib/dates.ts";
+import { isValidTimeZone, longDate, monthHeading, shortDate, todayIn, weekday, zonedToUtc } from "../lib/dates.ts";
 
 test("zonedToUtc: Mexico City has a fixed UTC-6 offset", () => {
   assert.equal(zonedToUtc("2027-01-20", "20:00", "America/Mexico_City").toISOString(), "2027-01-21T02:00:00.000Z");
@@ -33,4 +33,11 @@ test("isValidTimeZone", () => {
   assert.equal(isValidTimeZone("Mars/Olympus_Mons"), false);
   assert.equal(isValidTimeZone("Europe/Berlin; DROP TABLE"), false);
   assert.equal(isValidTimeZone(""), false);
+});
+
+test("dates are written in English", () => {
+  assert.equal(longDate("2026-12-30"), "Wednesday 30 December");
+  assert.equal(shortDate("2027-01-29"), "29 Jan");
+  assert.equal(weekday("2027-01-05"), "Tue");
+  assert.equal(monthHeading("2027-01"), "January 2027");
 });

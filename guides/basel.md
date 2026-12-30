@@ -1,6 +1,6 @@
 Basel covers the city itself plus festivals within about two hours by car or
 train. Sources are in German or French; write title, program and the featured texts in
-English, keeping work titles in *italics*. Keep the label in Spanish as for every city. The
+English, keeping work titles in *italics*. Labels are in English too. The
 Basel season runs September to June; in summer the festivals carry the listings.
 
 In Basel, include (no kind ranks above another):
@@ -9,7 +9,7 @@ In Basel, include (no kind ranks above another):
 3. Chamber music, song recitals ("Liederabend"), opera, choral, early and contemporary music.
 4. Jazz at the jazz clubs and the Jazzcampus:
    label "Jazz", tags ["jazz"] (add "piano" for a pianist-led set), tone "c", emphasis 1.
-5. Theater and dance: label "Teatro" or "Danza", tag "theater" or "dance". Say in the program
+5. Theater and dance: label "Theater" or "Dance", tag "theater" or "dance". Say in the program
    which language a play is in.
 6. Every concert of the University of Basel and of the music schools: emphasis 0 and tone "c",
    except faculty recitals, named guest artists and the university orchestra's main concerts.

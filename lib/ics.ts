@@ -54,7 +54,7 @@ export function buildIcs(
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Events//ES",
+    "PRODID:-//Events//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(opts.name)}`,
@@ -68,11 +68,11 @@ export function buildIcs(
     const allDay = !c.time || (c.end_date !== null && c.end_date !== c.date);
     const desc = [
       stripMarkup(c.program),
-      c.time_note ? `Horario: ${c.time_note}` : "",
+      c.time_note ? `Time: ${c.time_note}` : "",
       c.also ? c.also : "",
-      c.price ? `Precio: ${c.price}` : "",
-      c.free ? "Entrada libre" : "",
-      link ? `Boletos / info: ${link}` : "",
+      c.price ? `Price: ${c.price}` : "",
+      c.free ? "Free entry" : "",
+      link ? `Tickets and info: ${link}` : "",
     ].filter(Boolean).join("\n");
 
     lines.push("BEGIN:VEVENT", `UID:${c.slug}@${opts.host}`, `DTSTAMP:${utcStamp(new Date(c.updated_at))}`);

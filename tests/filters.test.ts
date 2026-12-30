@@ -7,8 +7,8 @@ const hits = (tags: string[], free = false) =>
 
 test("matchesFilter: each kind of event lands in its own filter", () => {
   assert.deepEqual(hits(["jazz", "piano"]), ["jazz", "piano"]);
-  assert.deepEqual(hits(["theater"]), ["teatro"]);
-  assert.deepEqual(hits(["opera"]), ["clasica", "opera"]);
+  assert.deepEqual(hits(["theater"]), ["theater"]);
+  assert.deepEqual(hits(["opera"]), ["classical", "opera"]);
   assert.deepEqual(hits(["festival"], true), ["festival", "libre"]);
   assert.deepEqual(hits([]), []);
 });

@@ -1,25 +1,16 @@
 import type { ReactNode } from "react";
 import { SITE_NAME } from "@/lib/site.ts";
 
-export interface NavLink {
-  href: string;
-  label: string;
-}
-
-/** Dark bar at the top of every page. */
-export function SiteBar({ links }: { links: NavLink[] }) {
+/** Dark bar at the top, the same on every page. */
+export function SiteBar() {
   return (
     <div className="bar dark">
       <div className="wrap bar-in">
-        <a className="brand" href="/?choose">
+        <a className="brand" href="/">
           {SITE_NAME}
         </a>
         <nav className="bar-nav" aria-label="Main">
-          {links.map((l) => (
-            <a key={l.href} href={l.href}>
-              {l.label}
-            </a>
-          ))}
+          <a href="/">Cities</a>
         </nav>
       </div>
     </div>

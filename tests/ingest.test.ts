@@ -17,6 +17,8 @@ test("cities: an unknown time zone is rejected", async () => {
 test("cities: reserved slugs are rejected", async () => {
   const e = await errorsFor({ cities: [{ slug: "api", name: "API", timezone: "UTC" }] });
   assert.match(e.join("\n"), /cities\[0\] \(slug\): "api" is reserved/);
+  const c = await errorsFor({ cities: [{ slug: "cities", name: "Cities", timezone: "UTC" }] });
+  assert.match(c.join("\n"), /"cities" is reserved/);
 });
 
 test("cities: sources must be name and url pairs", async () => {
@@ -46,4 +48,9 @@ test("concerts: city must be a slug and cannot be null", async () => {
 test("sweep: cities must be a list of slugs", async () => {
   const e = await errorsFor({ sweep: { source: "t", cities: "cdmx" } });
   assert.match(e.join("\n"), /sweep \(cities\): must be an array of city slugs/);
+});
+
+test("watch: image_url must be a web address", async () => {
+  const e = await errorsFor({ watch: [{ slug: "gala", city: "berlin", image_url: "javascript:alert(1)" }] });
+  assert.match(e.join("\n"), /watch\[0\] \(image_url\)/);
 });

@@ -27,6 +27,7 @@ const CONCERT_FIELDS: Record<string, Field> = {
   time_note: { kind: "text" },
   title: { kind: "text", required: true },
   url: { kind: "url" },
+  image_url: { kind: "url" },
   venue: { kind: "text" },
   city: { kind: "city", required: true },
   label: { kind: "text" },
@@ -57,6 +58,7 @@ const WATCH_FIELDS: Record<string, Field> = {
   tag: { kind: "text", required: true },
   title: { kind: "text", required: true },
   url: { kind: "url" },
+  image_url: { kind: "url" },
   body: { kind: "text" },
   when_text: { kind: "text" },
   expires_on: { kind: "date" },
@@ -76,7 +78,7 @@ const CONCERT_NEW_REQUIRED = ["date", "title", "city"];
 const WATCH_NEW_REQUIRED = ["title", "tag", "kind", "city"];
 const CITY_NEW_REQUIRED = ["name", "timezone"];
 /** City slugs that would collide with the site's own paths. */
-const RESERVED_CITY_SLUGS = new Set(["api", "prefs", "calendar"]);
+const RESERVED_CITY_SLUGS = new Set(["api", "calendar", "cities"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 5000;
 /** City guides are longer: a city can have dozens of sources. */

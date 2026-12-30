@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { CitySwitcher } from "@/components/CitySwitcher.tsx";
-import { ConcertRow } from "@/components/ConcertRow.tsx";
-import { DefaultCityForm } from "@/components/DefaultCityForm.tsx";
-import { Featured } from "@/components/Featured.tsx";
+import { EventRow } from "@/components/EventRow.tsx";
 import { SiteBar, SiteFooter } from "@/components/SiteChrome.tsx";
 import { Watch } from "@/components/Watch.tsx";
 import { dateIn, daysBetween, longDate, monthHeading, monthKey, shortDate, todayIn } from "@/lib/dates.ts";
 import { FILTERS, matchesFilter, parseFilter } from "@/lib/filters.ts";
-import { DEFAULT_CITY_COOKIE } from "@/lib/prefs.ts";
-import {
-  activeWatchItems, featuredConcerts, getCity, lastSweep, listCities, splitWindow, upcomingConcerts, WINDOW_DAYS,
-} from "@/lib/queries.ts";
+import { activeWatchItems, getCity, lastSweep, upcomingConcerts } from "@/lib/queries.ts";
 import { SITE_NAME } from "@/lib/site.ts";
 import type { Concert } from "@/lib/types.ts";
 
@@ -27,8 +20,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const city = await getCity((await params).city);
   if (!city) return {};
   const description =
-    `Eventos seleccionados en ${city.name}: jazz, teatro, música clásica, festivales y más, ` +
-    "con fechas, programas, precios y estado de la venta de boletos.";
+    `Handpicked events in ${city.name}: jazz, theater, classical music, festivals and more, ` +
+    "with dates, programs, prices and ticket status.";
   return {
     title: `${SITE_NAME} · ${city.name}`,
     description,
@@ -41,21 +34,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function CityPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const city = await getCity((await params).city);
   if (!city) notFound();
-  const f = parseFilter((await searchParams).f);
+  const query = await searchParams;
+  const f = parseFilter(query.f);
   const today = todayIn(city.timezone);
-  const savedCity = (await cookies()).get(DEFAULT_CITY_COOKIE)?.value;
-  const isDefault = savedCity === city.slug;
 
-  const [all, filtered, featured, watch, sweep, cities] = await Promise.all([
+  const [all, filtered, watch, sweep] = await Promise.all([
     upcomingConcerts({ city: city.slug }),
     f ? upcomingConcerts({ city: city.slug, f }) : null,
-    featuredConcerts(city.slug),
     activeWatchItems(city.slug),
     lastSweep(city.slug),
-    listCities(),
   ]);
-  const totals = splitWindow(all, today);
-  const { inWindow, later } = splitWindow(filtered ?? all, today);
+  const shown = filtered ?? all;
+  const showWatch = query.view === "tickets" && watch.length > 0;
 
   const sweepDate = sweep ? dateIn(city.timezone, new Date(sweep.created_at)) : null;
   const stale = !sweepDate || daysBetween(sweepDate, today) > STALE_AFTER_DAYS;
@@ -65,110 +55,67 @@ export default async function CityPage({ params, searchParams }: { params: Param
 
   return (
     <>
-      <SiteBar
-        links={[
-          ...(watch.length > 0 ? [{ href: "#watch-h", label: "Tickets" }] : []),
-          ...(featured.length > 0 ? [{ href: "#featured-h", label: "Featured" }] : []),
-          { href: "#todo", label: "Events" },
-          { href: "/?choose", label: "Cities" },
-        ]}
-      />
+      <SiteBar />
       <main>
-        <header className="hero dark">
+        <header className="hero hero--city dark">
           <div className="wrap">
             <p className="eyebrow">Handpicked events{city.region ? ` · ${city.region}` : ""}</p>
             <h1 className="title">{city.name}</h1>
             <p className="lede">
-              Events I would love to go to in {city.name}: jazz, theater, classical music, festivals and more. Every
-              listing links to the venue and, where there is one, straight to the ticket page, with the sale status
-              as of the last sweep.
+              Events I would love to go to in {city.name}: jazz, theater, classical music, festivals and more.
             </p>
             <ul className="meta">
+              <li>{all.length} upcoming events</li>
+              <li>Last updated {sweepDate ? `${shortDate(sweepDate)} ${sweepDate.slice(0, 4)}` : "never"}</li>
               <li>
-                <span className="meta-k">Today</span> {longDate(today)}
-              </li>
-              <li>
-                <span className="meta-k">Window</span> {shortDate(today)} – {shortDate(totals.edge)}
-              </li>
-              <li>
-                <span className="meta-k">Events</span> {totals.inWindow.length} in the next {WINDOW_DAYS} days
-              </li>
-              <li>
-                <span className="meta-k">Last sweep</span>{" "}
-                {sweepDate ? shortDate(sweepDate) + " " + sweepDate.slice(0, 4) : "never"}
-              </li>
-              <li>
-                <a className="meta-link" href={`/calendar.ics?city=${city.slug}`}>
-                  Subscribe (.ics)
-                </a>
+                <a href={`/calendar.ics?city=${city.slug}`}>Subscribe to the calendar</a>
               </li>
             </ul>
-            <nav className="cities" aria-label="Cities">
-              <span className="meta-k">City</span>
-              <div className="cities-row">
-                <CitySwitcher
-                  current={city.slug}
-                  defaultCity={savedCity}
-                  cities={cities.map(({ slug, name, region, upcoming }) => ({ slug, name, region, upcoming }))}
-                />
-              </div>
-              <DefaultCityForm city={city.slug} isDefault={isDefault} back={base} />
-            </nav>
             {stale && (
               <p className="stale" role="status">
                 <strong>Heads up:</strong>{" "}
                 {sweepDate
-                  ? `the last sweep for ${city.name} was ${daysBetween(sweepDate, today)} days ago.`
-                  : `${city.name} has never been swept.`}{" "}
+                  ? `these listings were last updated ${daysBetween(sweepDate, today)} days ago.`
+                  : "these listings have not been updated yet."}{" "}
                 Dates and ticket status may have changed. Check the venue before you buy or travel.
               </p>
             )}
           </div>
+          {watch.length > 0 && (
+            <nav className="wrap tabs" aria-label={`Views for ${city.name}`}>
+              <a href={base} aria-current={showWatch ? undefined : "page"}>
+                Calendar
+              </a>
+              <a href={`${base}?view=tickets`} aria-current={showWatch ? "page" : undefined}>
+                Ticket watch
+              </a>
+            </nav>
+          )}
         </header>
 
-        {watch.length > 0 && <Watch items={watch} />}
-        {featured.length > 0 && <Featured concerts={featured} />}
-
-        <section className="section wrap" id="todo" aria-labelledby="todo-h">
-          <p className="eyebrow">Events</p>
-          <h2 className="section-h" id="todo-h">
-            Everything, in order
-          </h2>
-          <nav className="filters" aria-label="Filtrar eventos">
-            {filters.map((x) => (
-              <a
-                key={x.key}
-                href={x.key ? `${base}?f=${x.key}#todo` : `${base}#todo`}
-                className={x.key === f ? "pill is-active" : "pill"}
-                aria-current={x.key === f ? "page" : undefined}
-              >
-                {x.label}
-              </a>
-            ))}
-          </nav>
-          {inWindow.length === 0 ? (
-            <p className="empty">
-              Nothing in the next {WINDOW_DAYS} days{f ? " for this filter" : ""}. Try another filter or check back
-              after the next sweep.
-            </p>
-          ) : (
-            <Months concerts={inWindow} today={today} openFirst />
-          )}
-        </section>
-
-        {later.length > 0 && (
-          <section className="section wrap" aria-labelledby="later-h">
-            <p className="eyebrow">Later</p>
-            <h2 className="section-h" id="later-h">
-              Further out
-            </h2>
-            <p className="section-sub">
-              Beyond the next {WINDOW_DAYS} days. Tickets for these are usually already on sale.
-            </p>
-            <Months concerts={later} today={today} />
-          </section>
+        {showWatch ? (
+          <Watch items={watch} />
+        ) : (
+          <div className="wrap" id="calendar">
+            <nav className="filters" aria-label="Filter events">
+              {filters.map((x) => (
+                <a
+                  key={x.key}
+                  href={x.key ? `${base}?f=${x.key}#calendar` : `${base}#calendar`}
+                  className={x.key === f ? "pill is-active" : "pill"}
+                  aria-current={x.key === f ? "page" : undefined}
+                >
+                  {x.label}
+                </a>
+              ))}
+            </nav>
+            {shown.length === 0 ? (
+              <p className="empty">Nothing here yet. {f ? "Try another filter or check" : "Check"} back later.</p>
+            ) : (
+              <Months concerts={shown} today={today} />
+            )}
+          </div>
         )}
-
       </main>
       <SiteFooter>
         {city.sources.length > 0 && (
@@ -194,7 +141,8 @@ export default async function CityPage({ params, searchParams }: { params: Param
   );
 }
 
-function Months({ concerts, today, openFirst }: { concerts: Concert[]; today: string; openFirst?: boolean }) {
+/** Every month in order. Its name stays at the top while its events scroll by. */
+function Months({ concerts, today }: { concerts: Concert[]; today: string }) {
   const groups = new Map<string, Concert[]>();
   for (const c of concerts) {
     // A run that started before today is filed under the current month.
@@ -202,18 +150,32 @@ function Months({ concerts, today, openFirst }: { concerts: Concert[]; today: st
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(c);
   }
+  const keys = [...groups.keys()];
+  return keys.map((key, i) => (
+    <section className="month" key={key} id={`m-${key}`} aria-labelledby={`h-${key}`}>
+      <div className="month-bar">
+        <h2 className="month-h" id={`h-${key}`}>
+          {monthHeading(key)}
+        </h2>
+        <nav className="month-nav" aria-label="Months">
+          <MonthLink to={keys[i - 1]} arrow="←" />
+          <MonthLink to={keys[i + 1]} arrow="→" />
+        </nav>
+      </div>
+      <ol className="events">
+        {groups.get(key)!.map((c) => (
+          <EventRow key={c.slug} c={c} />
+        ))}
+      </ol>
+    </section>
+  ));
+}
+
+function MonthLink({ to, arrow }: { to?: string; arrow: string }) {
+  if (!to) return <span className="month-go" aria-hidden="true">{arrow}</span>;
   return (
-    <>
-      {[...groups].map(([key, list]) => (
-        <div className="month" key={key}>
-          <h3 className="month-h">{monthHeading(key)}</h3>
-          <ol className="rows">
-            {list.map((c) => (
-              <ConcertRow key={c.slug} c={c} open={openFirst && c === concerts[0]} />
-            ))}
-          </ol>
-        </div>
-      ))}
-    </>
+    <a className="month-go" href={`#m-${to}`} aria-label={monthHeading(to)} title={monthHeading(to)}>
+      {arrow}
+    </a>
   );
 }

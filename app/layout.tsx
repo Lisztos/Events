@@ -4,8 +4,8 @@ import "./globals.css";
 
 const siteUrl = process.env.SITE_URL;
 const description =
-  "Eventos seleccionados por ciudad: jazz, teatro, música clásica, festivales y más, " +
-  "con fechas, programas, precios y estado de la venta de boletos.";
+  "Handpicked events by city: jazz, theater, classical music, festivals and more, " +
+  "with dates, programs, prices and ticket status.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description,
     type: "website",
-    locale: "es_MX",
+    locale: "en_US",
     siteName: SITE_NAME,
     url: "/",
   },
@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

@@ -29,8 +29,8 @@ Sources, all in Spanish:
 Notes:
 - Bellas Artes, OSN and Ticketmaster often block automated requests (HTTP 403). If a page will
   not load, say so in sweep.notes and do not guess its listings from memory.
-- Free concerts are common at UNAM and Bellas Artes: set free to true and price to "Entrada
-  libre" only when the page says so.
+- Free concerts are common at UNAM and Bellas Artes: set free to true and price to "Free
+  entry" only when the page says so.
 - Prices are in pesos, written like "$150-$400". UNAM often lists a student discount; put it
   in price as text.
 - Student, competition and masterclass concerts are emphasis 0 unless a known soloist plays.

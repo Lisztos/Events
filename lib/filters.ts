@@ -15,16 +15,16 @@ const CLASSICAL = [
 ];
 
 const DEFS = [
-  { key: "", label: "Todo" },
+  { key: "", label: "All" },
   { key: "jazz", label: "Jazz", tags: ["jazz"] },
-  { key: "teatro", label: "Teatro y danza", tags: ["theater", "dance"] },
-  { key: "clasica", label: "Clásica", tags: CLASSICAL, not: ["jazz", "theater", "dance"] },
+  { key: "theater", label: "Theater and dance", tags: ["theater", "dance"] },
+  { key: "classical", label: "Classical", tags: CLASSICAL, not: ["jazz", "theater", "dance"] },
   { key: "piano", label: "Piano", tags: ["piano", "piano-concerto"] },
-  { key: "opera", label: "Ópera", tags: ["opera"] },
-  { key: "festival", label: "Festivales", tags: ["festival"] },
-  { key: "orq", label: "Orquesta", tags: ["orchestral", "piano-concerto"], hidden: true },
-  { key: "cam", label: "Cámara", tags: ["chamber", "recital"], hidden: true },
-  { key: "libre", label: "Entrada libre", free: true },
+  { key: "opera", label: "Opera", tags: ["opera"] },
+  { key: "festival", label: "Festivals", tags: ["festival"] },
+  { key: "orq", label: "Orchestra", tags: ["orchestral", "piano-concerto"], hidden: true },
+  { key: "cam", label: "Chamber", tags: ["chamber", "recital"], hidden: true },
+  { key: "libre", label: "Free entry", free: true },
 ] as const satisfies readonly Filter[];
 
 export type FilterKey = (typeof DEFS)[number]["key"];
