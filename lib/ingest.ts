@@ -78,7 +78,7 @@ const CONCERT_NEW_REQUIRED = ["date", "title", "city"];
 const WATCH_NEW_REQUIRED = ["title", "tag", "kind", "city"];
 const CITY_NEW_REQUIRED = ["name", "timezone"];
 /** City slugs that would collide with the site's own paths. */
-const RESERVED_CITY_SLUGS = new Set(["api", "calendar", "cities"]);
+const RESERVED_CITY_SLUGS = new Set(["api", "calendar", "cities", "privacy"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 5000;
 /** City guides are longer: a city can have dozens of sources. */

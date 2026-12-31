@@ -12,6 +12,8 @@ services:
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env}
       ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
       SITE_URL: ${SITE_URL:-}
+      OPERATOR_NAME: ${OPERATOR_NAME:?set OPERATOR_NAME in .env}
+      OPERATOR_EMAIL: ${OPERATOR_EMAIL:?set OPERATOR_EMAIL in .env}
     ports:
       # Host loopback only, for local checks. The reverse proxy reaches the
       # app by container name over the proxy network: events:3000.
