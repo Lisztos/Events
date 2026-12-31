@@ -19,6 +19,8 @@ test("cities: reserved slugs are rejected", async () => {
   assert.match(e.join("\n"), /cities\[0\] \(slug\): "api" is reserved/);
   const c = await errorsFor({ cities: [{ slug: "cities", name: "Cities", timezone: "UTC" }] });
   assert.match(c.join("\n"), /"cities" is reserved/);
+  const p = await errorsFor({ cities: [{ slug: "privacy", name: "Privacy", timezone: "UTC" }] });
+  assert.match(p.join("\n"), /"privacy" is reserved/);
 });
 
 test("cities: sources must be name and url pairs", async () => {

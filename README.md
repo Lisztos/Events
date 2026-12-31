@@ -43,6 +43,7 @@ sweep (scheduled)  ──POST /api/ingest──▶  Next.js app  ──▶  Post
 |---|---|---|
 | `/` | GET | City picker. |
 | `/<city>` | GET | A city's page. `?f=` filters it, for example `jazz` (`lib/filters.ts`). |
+| `/privacy` | GET | Privacy statement. |
 | `/calendar.ics` | GET | iCalendar feed. `?city=<slug>` for one city (default: all); `?f=` too. |
 | `/api/cities` | GET | Cities with time zones and upcoming counts. |
 | `/api/concerts` | GET | Upcoming concerts as JSON; takes `?city=` and `?f=`. |
@@ -66,6 +67,8 @@ Copy `.env.example` to `.env` and fill it in. `.env` is ignored by git.
 |---|---|---|
 | `DATABASE_URL` | yes | Postgres connection string. |
 | `ADMIN_TOKEN` | yes | Bearer token for `/api/ingest`. Generate with `openssl rand -hex 32`. |
+| `OPERATOR_NAME` | Docker | Your name, shown on `/privacy`. |
+| `OPERATOR_EMAIL` | Docker | Contact email, shown on `/privacy`. |
 | `SITE_URL` | no | Public URL, used for Open Graph tags and calendar event IDs. |
 | `DOCKER_NETWORK` | Docker | Existing network the Postgres container is on. |
 | `PROXY_NETWORK` | Docker | Existing network the reverse proxy is on. Default `server_network`. |

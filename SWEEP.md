@@ -88,8 +88,8 @@ anywhere are rejected, and any error rejects the whole request (nothing is writt
 Cities:
 
 - `slug`: lowercase letters, digits and single hyphens. It is the city's address on the site
-  (`/berlin`) and what concerts refer to. `api`, `calendar` and `cities` are
-  reserved.
+  (`/berlin`) and what concerts refer to. `api`, `calendar`, `cities` and
+  `privacy` are reserved.
 - `name` and `timezone` are required for a new city. `timezone` is an IANA name such as
   `America/Mexico_City`, `Europe/Berlin` or `America/New_York`. Dates and times of the city's
   concerts are local to it, and "today" on its page follows it.

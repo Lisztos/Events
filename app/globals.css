@@ -525,6 +525,19 @@ a.month-go:hover { background: var(--ink); color: var(--bg); }
 .ev--minor .ev-title { font-size: 1.15rem; }
 .ev--minor .ev-sub, .ev--minor .ev-also, .ev--minor .ev-prog { margin-top: 4px; font-size: 14.5px; }
 
+/* Privacy page */
+.prose {
+  display: grid;
+  gap: 14px;
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+.prose > * { max-width: 68ch; }
+
+.prose h2 { margin-top: 24px; font-size: 1.25rem; line-height: 1.3; }
+
+.prose-date { margin-top: 24px; color: var(--muted); font-size: 14.5px; }
+
 /* Footer */
 .footer {
   margin-top: clamp(72px, 10vw, 128px);
