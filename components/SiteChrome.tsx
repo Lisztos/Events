@@ -7,7 +7,7 @@ export function SiteBar() {
     <div className="bar dark">
       <div className="wrap bar-in">
         <a className="brand" href="/">
-          {SITE_NAME}
+          <img src="/logo.svg" alt={SITE_NAME} width={176} height={32} />
         </a>
         <nav className="bar-nav" aria-label="Main">
           <a href="/">Cities</a>
