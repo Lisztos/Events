@@ -23,8 +23,8 @@
 }
 
 :root {
-  --display: "Anton", "Haettenschweiler", "Arial Narrow Bold", Impact, sans-serif;
-  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: var(--font-anton), "Haettenschweiler", "Arial Narrow Bold", Impact, sans-serif;
+  --font: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --maxw: 1216px;
   --gutter: clamp(20px, 3vw, 32px);
   color-scheme: light;

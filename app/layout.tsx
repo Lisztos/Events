@@ -1,6 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { Anton, Inter } from "next/font/google";
 import { SITE_NAME } from "@/lib/site.ts";
 import "./globals.css";
+
+// Downloaded at build time and served from this site, so visitors never contact Google.
+const anton = Anton({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-anton" });
+const inter = Inter({
+  style: ["normal", "italic"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
+});
 
 const siteUrl = process.env.SITE_URL;
 const description =
@@ -30,16 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
-        />
-      </head>
+    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );
